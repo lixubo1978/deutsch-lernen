@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>德语学习工具 V4.1 | Deutsch</title>
+<title>德语学习工具 V4.2 | Deutsch</title><script>if(location.protocol==="http:"&&location.hostname==="deutsch.sinowelljourneys.eu")location.replace("https:"+location.href.slice(5));</script>
 <!-- V3.0：独立自建帐号，每用户独立词库；Supabase Edge Function 负责账号管理，数据 RPC 直接读写。 -->
 <!-- 项目长期布局规范：手机优先，固定四个底部 Tab；主要页面一屏完成；不使用横向滚动/滑动切换；长列表用分页，复杂表单用分步；极小屏和文字放大时允许必要的纵向滚动。 -->
 <style>
@@ -90,6 +90,8 @@ dialog{padding:15px;width:min(560px,calc(100% - 20px));max-height:calc(100dvh - 
 .wiki-details{font-size:12px;max-width:100%;overflow-wrap:anywhere}.wiki-details summary{cursor:pointer;color:#16665c}.wiki-details p{margin:5px 0;white-space:pre-wrap}.wiki-details a{color:#16665c}#manualWikiStatus{overflow-wrap:anywhere}#manualWikiChoices[hidden]{display:none}
 [hidden]{display:none!important}.login-gate{max-width:380px;margin:clamp(20px,8vh,72px) auto 0;padding:24px;text-align:center}.login-gate h1{font-size:25px;margin:8px 0}.login-mark{display:grid;place-items:center;background:var(--accent);color:white;width:54px;height:54px;border-radius:15px;margin:auto;font:bold 29px system-ui}.login-gate form{text-align:left;margin-top:18px}.login-gate .field{margin-bottom:13px}.login-gate button{width:100%;margin-top:5px}.login-gate p{margin:8px 0}.login-gate #gateMessage{min-height:20px;color:var(--muted)}
 .cam-stage{position:relative;background:#101d20;border-radius:12px;overflow:hidden;min-height:120px;height:min(35dvh,310px);display:grid;place-items:center}.cam-stage video,.cam-stage canvas{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}.cam-stage video{position:absolute;inset:0}.cam-frame{position:absolute;left:8%;right:8%;top:12%;bottom:12%;border:2px solid #65e3b0;border-radius:8px;box-shadow:0 0 0 600px #0005;pointer-events:none}.cam-stage.single .cam-frame{top:36%;bottom:36%}.ocr-choice{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.ocr-choice input[type=text]{min-width:0;width:100%;padding:5px 7px}.ocr-choice small{font-size:11px}.ocr-pending{color:#aa5b14}.ocr-list{max-height:24dvh;overflow-y:auto;overflow-x:hidden}.ocr-tool-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.ocr-tool-row>*{flex:1;min-width:0}.ocr-tool-row button{padding:7px 8px;min-height:40px}.ocr-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:7px 0}.ocr-toolbar select{width:100%;min-width:0}.ocr-quality{font-size:12px;margin:4px 0}.ocr-caption{margin:5px 0}
+.source-setting{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.35}.source-setting input{width:20px;height:20px;margin-top:3px;flex-shrink:0}.source-setting small{display:block;color:var(--muted);font-size:12px}.source-han-status{margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px}.source-han-status h3,.source-han-status p{margin:4px 0}.source-tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.source-item{border-top:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere}.source-item p{margin:4px 0;font-size:12px}.source-item .source-adopt{min-height:32px;padding:3px 8px;font-size:12px}.multi-source-links{margin:6px 0;min-width:0}.multi-source-links h4{margin:8px 0 4px}.source-links{flex-wrap:wrap;overflow-wrap:anywhere}.source-links a{max-width:100%}
+.study-audio{display:flex;justify-content:center;margin:3px 0}.study-audio button,.tiny-speak{font-size:12px;padding:3px 8px;min-height:32px}.tiny-speak{display:inline-flex;vertical-align:middle;margin-left:4px}.study-picture{margin:5px auto;max-width:100%;text-align:center}.noun-picture{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:100%;overflow-wrap:anywhere}.noun-picture img{max-width:100%;width:auto;height:auto;max-height:160px;object-fit:contain;border-radius:8px}.study-picture .noun-picture img{max-height:min(105px,14dvh)}.study-picture .noun-picture span{font-size:10px;max-height:30px;overflow:auto}.study-picture .picture-empty{min-height:28px;padding:2px 8px;font-size:12px}.picture-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:32dvh;overflow-y:auto}.picture-choice{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:8px;padding:5px;min-width:0}.picture-choice img{max-height:95px}.picture-choice .noun-picture span{font-size:10px}.picture-choice button{min-height:34px;padding:4px;font-size:12px}.library-actions{gap:4px;flex-shrink:0}.library-actions button{min-width:30px;padding:4px 6px}@media(max-height:700px){.study-picture .noun-picture img{max-height:58px}.study-picture .noun-picture span{max-height:22px}.study-audio{margin:1px 0}.study-picture{margin:2px auto}}
 </style>
 <style>#importDialog{max-height:90dvh;overflow:auto}#importDialog [hidden]{display:none!important}#importReview{margin-top:10px}</style></head>
 <body>
@@ -99,7 +101,7 @@ dialog{padding:15px;width:min(560px,calc(100% - 20px));max-height:calc(100dvh - 
 <div id="editorSteps" class="editor-step-nav"></div>
 <div class="form-grid editor-step active" data-step="0">
 <label class="field">德语单词<input name="word" required maxlength="200" placeholder="Haus"></label>
-<div class="wide row" style="align-items:center"><button type="button" class="secondary" id="manualLookupBtn">查询词典</button><span class="mini muted grow" id="manualWikiStatus" role="status"></span></div><select class="wide" id="manualWikiChoices" hidden aria-label="选择词条"></select><div class="wide" id="manualWikiDetails"></div><label class="field">词性<select name="kind"><option value="noun">名词</option><option value="verb">动词</option><option value="other">其他词性</option></select></label>
+<div class="wide row" style="align-items:center"><button type="button" class="secondary" id="manualLookupBtn">查询词典</button><button type="button" class="secondary" id="speakEditor" aria-label="朗读单词">🔊</button><button type="button" class="secondary" id="editorPhoto" hidden>图片</button><span class="mini muted grow" id="manualWikiStatus" role="status"></span></div><select class="wide" id="manualWikiChoices" hidden aria-label="选择词条"></select><div class="wide" id="manualWikiDetails"></div><label class="field">词性<select name="kind"><option value="noun">名词</option><option value="verb">动词</option><option value="other">其他词性</option></select></label>
 <label class="field wide">释义（中文优先）<textarea name="meaning" required rows="2"></textarea></label>
 <label class="field">学习等级<select name="level"><option value="">未分类</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label class="field">主题 / 分类<input name="category" placeholder="日常生活"></label>
 </div><div class="form-grid editor-step" data-step="1">
@@ -108,13 +110,13 @@ dialog{padding:15px;width:min(560px,calc(100% - 20px));max-height:calc(100dvh - 
 <label class="field">英文释义<input name="en"></label><label class="field">音标<input name="ipa"></label>
 </div><div class="form-grid editor-step" data-step="2">
 <label class="field wide">例句<textarea name="example" rows="2"></textarea></label><label class="field wide">例句中文<textarea name="translation" rows="2"></textarea></label>
-</div><div class="form-grid editor-step" data-step="3"><div class="wide"><strong>外部资源校核</strong><div id="editorLinks" class="source-links"></div><span class="mini muted">Wiktionary 自动提取作为参考，个人词库仅在保存时更新。</span></div>
+</div><div class="form-grid editor-step" data-step="3"><div class="wide"><strong>外部资源校核</strong><div id="editorLinks" class="source-links"></div><span class="mini muted">多来源开放词典作为参考，个人词库仅在保存时更新；PONS、Netzverb 仅为官方查阅入口。</span></div>
 <label class="field wide">来源 / 校核备注<input name="source" placeholder="例如：Wiktionary"></label><label class="wide row"><input type="checkbox" name="verified"> 已人工校核</label>
 </div><div class="editor-foot"><button id="deleteWord" class="danger hidden" type="button">删除</button><span class="grow"></span><button class="secondary" id="stepPrev" type="button">上一步</button><button class="secondary" id="stepNext" type="button">下一步</button><button class="primary" type="submit">保存</button></div></form></dialog>
-<dialog id="config"><div class="row"><h2 class="grow">账号与设置</h2><button class="close" data-close="config" aria-label="关闭">×</button></div><p class="muted" id="connState"></p><form id="connform"><div class="form-grid"><label class="field wide">用户名<input name="username" autocomplete="username" required maxlength="50"></label><label class="field wide">密码<input name="password" type="password" autocomplete="current-password" required></label></div><button class="primary" type="submit" style="width:100%">登录</button><p class="mini muted">仅管理员可创建账号，所有用户独立词库。登录后才可学习。</p></form><section id="signedIn" class="hidden"><div class="row"><button id="manageUsers" class="primary hidden">用户管理</button><button id="changePassword" class="secondary">修改密码</button><button id="logout" class="secondary">退出登录</button></div></section><hr style="border:0;border-top:1px solid #dce4df;margin:22px 0"><h3>名词冠词颜色</h3><div class="row" style="margin-top:10px"><label>der <input type="color" id="cder"></label><label>die <input type="color" id="cdie"></label><label>das <input type="color" id="cdas"></label></div><p class="mini muted">颜色保存在当前浏览器。</p></dialog>
-<dialog id="passwordDialog"><form id="passwordForm"><div class="row"><h2 class="grow">修改密码</h2><button class="close" type="button" data-close="passwordDialog">×</button></div><p id="passwordNotice" class="mini muted"></p><div class="form-grid"><label class="field wide">当前密码<input name="old" type="password" autocomplete="current-password" required></label><label class="field wide">新密码（至少8字符）<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label class="field wide">确认新密码<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label></div><button class="primary" type="submit" style="width:100%">修改并重新登录</button></form></dialog>
+<dialog id="config"><div class="row"><h2 class="grow">账号与设置</h2><button class="close" data-close="config" aria-label="关闭">×</button></div><p class="muted" id="connState"></p><form id="connform"><div class="form-grid"><label class="field wide">用户名<input name="username" autocomplete="username" required maxlength="50"></label><label class="field wide">密码<input name="password" type="password" autocomplete="current-password" required></label></div><button class="primary" type="submit" style="width:100%">登录</button><p class="mini muted">仅管理员可创建账号，所有用户独立词库。登录后才可学习。</p></form><section id="signedIn" class="hidden"><div class="row"><button id="manageUsers" class="primary hidden">用户管理</button><button id="changePassword" class="secondary">修改密码</button><button id="logout" class="secondary">退出登录</button></div></section><hr style="border:0;border-top:1px solid #dce4df;margin:22px 0"><div class="row"><button id="sourcesOpen" class="secondary grow">词典来源</button><span id="sourceCount" class="mini muted">5 项已启用</span></div><hr style="border:0;border-top:1px solid #dce4df;margin:16px 0"><h3>德语读音</h3><div class="form-grid"><label class="row wide"><input type="checkbox" id="speechAuto" checked>训练时自动朗读</label><label class="field">语速<select id="speechRate"><option value="1">正常</option><option value="0.8">慢速</option></select></label><label class="field">系统德语声音<select id="speechVoice"><option value="">自动选择德语</option></select></label></div><button class="secondary" type="button" id="speechTest">试听德语</button><p class="mini muted" id="speechHint"></p><hr style="border:0;border-top:1px solid #dce4df;margin:16px 0"><h3>名词冠词颜色</h3><div class="row" style="margin-top:10px"><label>der <input type="color" id="cder"></label><label>die <input type="color" id="cdie"></label><label>das <input type="color" id="cdas"></label></div><p class="mini muted">颜色保存在当前浏览器。</p></dialog>
+<dialog id="sourcesDialog"><div class="row"><h2 class="grow">词典来源</h2><button class="close" type="button" data-close="sourcesDialog">×</button></div><div id="sourceSettings"></div><div class="source-han-status"><h3>HanDeDict 开放词库</h3><p class="mini muted" id="hanStatus">正在检查本地词库…</p><div class="row"><button id="hanPrepare" type="button" class="primary grow">准备 / 更新词库</button><button id="hanCancel" type="button" class="secondary" hidden>取消</button></div><p class="mini muted">固定开放版本，含作者署名。原始数据约 62MB（解压后），只需在本设备准备一次；已共享缓存的单词可直接查阅。</p></div><p class="mini muted">PONS / Netzverb 为独立查阅入口；不把商业字典内容复制到共享库。Tatoeba 及 Wiktionary 自动查询；个人词典来源选择保存在本浏览器。</p></dialog><dialog id="pictureDialog"><div class="row"><h2 class="grow" id="pictureTitle">名词图片</h2><button class="close" type="button" data-close="pictureDialog">×</button></div><div id="pictureCurrent"></div><p id="pictureStatus" class="mini muted" role="status"></p><div class="row"><input class="grow" id="pictureSearch" placeholder="搜索名词或相关关键词"><button class="secondary" type="button" id="pictureFind">搜图片</button></div><div class="row" style="margin:8px 0"><button class="primary grow" type="button" id="pictureUpload">上传 / 更换照片</button><button class="danger" type="button" id="pictureDelete">删除图片</button></div><input hidden type="file" id="pictureFile" accept="image/*"><div id="pictureChoices" class="picture-choices"></div><p class="mini muted">Commons 图片保留作者和许可说明；上传的照片仅保存在自己的词条中。</p></dialog><dialog id="passwordDialog"><form id="passwordForm"><div class="row"><h2 class="grow">修改密码</h2><button class="close" type="button" data-close="passwordDialog">×</button></div><p id="passwordNotice" class="mini muted"></p><div class="form-grid"><label class="field wide">当前密码<input name="old" type="password" autocomplete="current-password" required></label><label class="field wide">新密码（至少8字符）<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label class="field wide">确认新密码<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label></div><button class="primary" type="submit" style="width:100%">修改并重新登录</button></form></dialog>
 <dialog id="accountDialog"><form id="accountForm"><div class="row"><h2 class="grow" id="accountTitle">创建用户</h2><button class="close" type="button" data-close="accountDialog">×</button></div><div class="form-grid"><label class="field wide">用户名<input name="username" required maxlength="50" autocomplete="off"></label><label class="field wide">初始密码（至少8字符）<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label class="field wide">确认密码<input name="confirm" type="password" minlength="8" required autocomplete="new-password"></label></div><p class="mini muted">用户首次登录无需修改密码，可自行修改。</p><button class="primary" type="submit" style="width:100%">保存账号</button></form></dialog>
-<dialog id="importDialog"><div class="row"><h2 class="grow">添加单词</h2><button class="close" data-close="importDialog">×</button></div><div class="row" style="margin:12px 0"><button class="primary grow" id="photoMode">拍照录入</button><button class="secondary grow" id="batchMode">批量录入</button><button class="secondary grow" id="manualMode">手工录入</button></div><div id="photoArea">
+<dialog id="importDialog"><div class="row"><h2 class="grow">添加单词</h2><button type="button" class="secondary" id="importSources">词典来源</button><button class="close" data-close="importDialog">×</button></div><div class="row" style="margin:12px 0"><button class="primary grow" id="photoMode">拍照录入</button><button class="secondary grow" id="batchMode">批量录入</button><button class="secondary grow" id="manualMode">手工录入</button></div><div id="photoArea">
 <div class="ocr-toolbar"><label class="field">识别范围<select id="ocrMode"><option value="list">词表 / 多词</option><option value="single">单行 / 单词</option></select></label><label class="field">识别引擎<select id="ocrEngine"><option value="smart">智能识别</option><option value="classic">兼容识别</option></select></label></div>
 <div class="ocr-tool-row"><button class="primary" id="takePhoto">实时取景</button><button class="secondary" id="nativePhoto">系统相机</button><button class="secondary" id="pickPhoto">相册</button></div>
 <input hidden type="file" accept="image/*" capture="environment" id="cameraFile"><input hidden type="file" accept="image/*" id="albumFile">
@@ -139,14 +141,14 @@ const art=w=>['der','die','das'].includes(w.article)?w.article:'';
 const wordHTML=w=>'<span class="'+art(w)+'">'+esc([art(w),w.word].filter(Boolean).join(' '))+'</span>';
 const stat=ws=>({total:ws.length,mastered:ws.filter(w=>state(w).mastered).length,due:ws.filter(due).length,new:ws.filter(w=>!state(w).reviews).length});
 function toast(msg){$('#toast').textContent=msg;$('#toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.add('hidden'),3500)}
-function links(word){if(!word.trim())return '<span class="muted">输入单词后显示链接</span>';let q=encodeURIComponent(word.trim());return [['Wiktionary','https://de.wiktionary.org/wiki/'],['DWDS','https://www.dwds.de/wb/'],['Duden','https://www.duden.de/suchen/dudenonline/'],['LEO','https://dict.leo.org/chinesisch-deutsch/']].map(([n,u])=>'<a target="_blank" rel="noopener noreferrer" href="'+u+q+'">'+n+' ↗</a>').join('')}
+
 const icons={home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',noun:'<path d="M4 5h6a3 3 0 0 1 3 3v13a4 4 0 0 0-4-3H4zM13 8a3 3 0 0 1 3-3h4v13h-4a3 3 0 0 0-3 3z"/>',verb:'<path d="m3 17 6-10 5 10 5-10M3 20h18"/>',review:'<path d="M20 8a9 9 0 1 0 1 8M20 3v5h-5"/> <path d="m9 12 2 2 4-5"/>'};
 function nav(){let tab=['library','admin','locked'].includes(page)?'home':page;$('#nav').innerHTML=Object.entries(pages).map(([v,n])=>'<button data-page="'+v+'" class="'+(tab===v?'active':'')+'" '+(tab===v?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[v]+'</svg><span>'+n+'</span></button>').join('');$('#status').textContent=conn?'自建账号 · '+conn.username:'';$('#settings').textContent=conn?'账号 / 设置':'登录 / 设置';}
 function go(p){if(!sessionReady){render();return}if(conn?.must_change)p='locked';if(p==='admin'&&(!conn||conn.role!=='admin'))p='home';page=p;current=null;previous=null;revealed=false;if(p==='library')libPage=0;render();window.scrollTo(0,0)}
 function opts(val,items){return Object.entries(items).map(([v,l])=>'<option value="'+esc(v)+'" '+(v===val?'selected':'')+'>'+esc(l)+'</option>').join('')}
 function home(){let s=stat(words);return `<section class="hero"><h1>Deutsch lernen</h1><p>每天一点，德语更进一步。</p><button class="primary" data-page="review">开始今日复习 · ${s.due} 词</button><div class="hero-stats"><div><strong>${s.total}</strong><small>词库</small></div><div><strong>${s.due}</strong><small>待复习</small></div><div><strong>${s.mastered}</strong><small>已掌握</small></div><div><strong>${s.total-s.mastered}</strong><small>未掌握</small></div></div></section><div class="section-head"><h2>学习方式</h2><span class="muted mini">本次 ${sessions} 次</span></div><div class="cards">${[['noun','der / die / das','名词','冠词 · 复数'],['verb','ich / du / er','动词','变位 · 时态'],['review','↻','复习','智能间隔']].map(([p,sy,n,d])=>{let st=stat(p==='review'?words:words.filter(w=>w.kind===p));return `<article class="module"><span class="symbol">${sy}</span><h3>${n}学习</h3><p>${d}</p><div style="width:100%" class="progress"><div style="width:${st.total?100*st.mastered/st.total:0}%"></div></div><span class="mini muted">${st.mastered}/${st.total} 已掌握</span><button class="secondary" data-page="${p}">开始</button></article>`}).join('')}</div><div class="section-head"><h2>我的词库</h2><span class="muted mini">${words.filter(w=>w.verified).length} 个已校核</span></div><div class="quick-actions"><button class="secondary" data-page="library">查看与管理词库</button><button class="primary" id="add">＋ 添加单词</button></div>`}
 function perPage(){return typeof window!=='undefined'&&window.innerHeight<690?3:4}
-function library(){let list=words.filter(w=>match(w,filters.home)&&[w.word,w.meaning,w.category,w.level,w.article].join(' ').toLowerCase().includes(search.toLowerCase())),size=perPage(),total=Math.max(1,Math.ceil(list.length/size));libPage=Math.min(Math.max(0,libPage),total-1);return `<div class="library-head"><button class="secondary" data-page="home">‹ 首页</button><h1>我的词库</h1><button class="primary" id="add">＋ 添加</button></div><div class="toolbar"><input id="search" value="${esc(search)}" placeholder="搜索单词 / 释义"><select id="homeFilter" aria-label="掌握状态">${opts(filters.home,statuses)}</select></div><div class="library-items">${list.slice(libPage*size,(libPage+1)*size).map(w=>`<article class="library-item"><div style="min-width:0"><strong>${wordHTML(w)}</strong><div class="meaning">${esc(w.meaning)} · ${types[w.kind]||'其他'}</div><span class="tag ${mastery(w)}">${label(w)}</span><span class="tag ${w.verified?'verify':''}">${w.verified?'已校核':'待校核'}</span></div><button class="editBtn" data-edit="${esc(w.id)}">编辑</button></article>`).join('')||'<div class="panel empty">没有匹配的单词</div>'}</div><div class="page-controls"><button class="secondary" id="libPrev" ${libPage===0?'disabled':''}>‹ 上一页</button><span>${libPage+1} / ${total} · ${list.length} 词</span><button class="secondary" id="libNext" ${libPage>=total-1?'disabled':''}>下一页 ›</button></div>`}
+function library(){let list=words.filter(w=>match(w,filters.home)&&[w.word,w.meaning,w.category,w.level,w.article].join(' ').toLowerCase().includes(search.toLowerCase())),size=perPage(),total=Math.max(1,Math.ceil(list.length/size));libPage=Math.min(Math.max(0,libPage),total-1);return `<div class="library-head"><button class="secondary" data-page="home">‹ 首页</button><h1>我的词库</h1><button class="primary" id="add">＋ 添加</button></div><div class="toolbar"><input id="search" value="${esc(search)}" placeholder="搜索单词 / 释义"><select id="homeFilter" aria-label="掌握状态">${opts(filters.home,statuses)}</select></div><div class="library-items">${list.slice(libPage*size,(libPage+1)*size).map(w=>`<article class="library-item"><div style="min-width:0"><strong>${wordHTML(w)}</strong><div class="meaning">${esc(w.meaning)} · ${types[w.kind]||'其他'}</div><span class="tag ${mastery(w)}">${label(w)}</span><span class="tag ${w.verified?'verify':''}">${w.verified?'已校核':'待校核'}</span></div><div class="row library-actions"><button type="button" class="editBtn" data-speak-word="${esc(w.id)}" aria-label="朗读">🔊</button><button class="editBtn" data-edit="${esc(w.id)}">编辑</button></div></article>`).join('')||'<div class="panel empty">没有匹配的单词</div>'}</div><div class="page-controls"><button class="secondary" id="libPrev" ${libPage===0?'disabled':''}>‹ 上一页</button><span>${libPage+1} / ${total} · ${list.length} 词</span><button class="secondary" id="libNext" ${libPage>=total-1?'disabled':''}>下一页 ›</button></div>`}
 function eligible(w){let m=mode[page];return (page==='review'||w.kind===page)&&(m!=='article'||art(w))&&(m!=='plural'||w.plural)&&(m!=='conjugation'||w.conjugation)&&(m!=='perfect'||(w.aux&&w.participle))&&(m!=='preterite'||w.preterite)}
 function pool(){return words.filter(w=>eligible(w)&&match(w,filters[page]))}
 function exercise(){return page==='review'&&mode.review==='mixed'?currentExercise:mode[page]}
@@ -154,7 +156,7 @@ function choose(){let ws=pool();if(ws.length>1)ws=ws.filter(w=>w.id!==previous);
 function prompt(w){let m=exercise(),main=w.word,sub='',ans=w.meaning;if(m==='article'){sub='选择正确的冠词';ans=[art(w),w.word].join(' ')}else if(m==='plural'){main=[art(w),w.word].filter(Boolean).join(' ');sub='回想复数形式';ans=w.plural}else if(m==='conjugation'){sub='回想已收录的现在时变位';ans=w.conjugation}else if(m==='perfect'){sub='回想助动词与第二分词';ans=w.aux+' + '+w.participle}else if(m==='preterite'){sub='回想 ich 的过去式';ans=w.preterite}else{sub='回想释义（中文优先）';main=[art(w),w.word].filter(Boolean).join(' ')}return {main,sub,ans}}
 function intervals(s,r){if(r===0)return 5/1440;if(r===1)return Math.max(.25,(s.interval||0)*.7);if(r===2)return Math.min(180,Math.max(1,(s.interval||0)*2));return Math.min(180,Math.max(3,(s.interval||0)*3))}
 async function rate(r){if(!canLearn()||!current||!revealed||busy)return;busy=true;let w=current,s=state(w),i=intervals(s,r),streak=r>=2?s.streak+1:0;const next={reviews:s.reviews+1,streak,interval:i,due:Date.now()+i*DAY,mastered:streak>=3,last_review:Date.now()};try{await saveProgress(w.id,next);sessions++;previous=w.id;current=null;revealed=false;choose();render()}catch(e){toast(e.message)}finally{busy=false}}
-function study(){let all=words.filter(w=>page==='review'||w.kind===page),s=stat(all),modes=page==='noun'?{article:'冠词练习',plural:'复数练习',meaning:'释义练习'}:page==='verb'?{meaning:'释义练习',conjugation:'现在时变位',perfect:'完成时',preterite:'过去式'}:{mixed:'综合练习',meaning:'释义练习'};if(!current||!pool().some(w=>w.id===current.id))choose();let q=current?prompt(current):null;let ans=current&&exercise()==='conjugation'?'<div class="conjugation-grid">'+q.ans.split(/\n/).filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':current?'<strong class="'+art(current)+'">'+esc(q.ans)+'</strong>':'';let card=current?`<span class="tag ${mastery(current)}">${label(current)}</span><div class="question ${exercise()==='article'?'':art(current)}">${esc(q.main)}</div><p class="muted">${q.sub}</p>${exercise()==='article'&&!revealed?`<div class="row" style="justify-content:center;gap:8px">${['der','die','das'].map(a=>`<button class="secondary ${a}" data-article="${a}" style="min-width:76px">${a}</button>`).join('')}</div>`:''}${revealed?`<div class="answer">${ans}${exercise()!=='meaning'?'<div>'+esc(current.meaning)+'</div>':''}${current.example?'<div class="example-line">'+esc(current.example)+'</div><div class="mini muted">'+esc(current.translation)+'</div>':''}</div><div class="rating">${['忘记了','有点难','记得','很熟悉'].map((n,r)=>`<button data-rate="${r}">${n}<small>${intervalText(intervals(state(current),r))}后</small></button>`).join('')}</div>`:'<button class="primary" id="reveal">显示答案</button>'}<div class="card-actions"><button class="secondary" id="skip">跳过</button><button class="secondary" data-edit="${esc(current.id)}">词条详情 / 校核</button></div>`:`<div class="empty"><h3>暂无符合条件的词</h3><p>调整筛选或添加单词</p><button class="secondary" data-page="library">查看词库</button></div>`;return `<div class="study-top"><h1>${page==='review'?'智能复习':pages[page]+'学习'}</h1><span class="mini muted">${pool().length} 词可练</span></div><div class="study-meta"><div><strong>${s.due}</strong><small>待复习</small></div><div><strong>${s.mastered}</strong><small>已掌握</small></div><div><strong>${s.total-s.mastered}</strong><small>未掌握</small></div></div><div class="study-layout"><section class="panel"><div class="toolbar"><select id="practiceMode" aria-label="练习方式">${opts(mode[page],modes)}</select><select id="studyFilter" aria-label="掌握状态">${opts(filters[page],statuses)}</select></div><div class="question-card">${card}</div></section></div>`}
+function study(){let all=words.filter(w=>page==='review'||w.kind===page),s=stat(all),modes=page==='noun'?{article:'冠词练习',plural:'复数练习',meaning:'释义练习'}:page==='verb'?{meaning:'释义练习',conjugation:'现在时变位',perfect:'完成时',preterite:'过去式'}:{mixed:'综合练习',meaning:'释义练习'};if(!current||!pool().some(w=>w.id===current.id))choose();let q=current?prompt(current):null;let ans=current&&exercise()==='conjugation'?'<div class="conjugation-grid">'+q.ans.split(/\n/).filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':current?'<strong class="'+art(current)+'">'+esc(q.ans)+'</strong>':'';let card=current?`<span class="tag ${mastery(current)}">${label(current)}</span><div class="question ${exercise()==='article'?'':art(current)}">${esc(q.main)}</div><p class="muted">${q.sub}</p><div class="study-audio"><button type="button" class="secondary" id="speakPrompt">🔊 朗读</button></div>${current.kind==='noun'?'<div id="studyPicture" class="study-picture"></div>':''}${exercise()==='article'&&!revealed?`<div class="row" style="justify-content:center;gap:8px">${['der','die','das'].map(a=>`<button class="secondary ${a}" data-article="${a}" style="min-width:76px">${a}</button>`).join('')}</div>`:''}${revealed?`<div class="answer">${ans}<button type="button" class="secondary tiny-speak" id="speakAnswer" aria-label="朗读正确答案">🔊</button>${exercise()!=='meaning'?'<div>'+esc(current.meaning)+'</div>':''}${current.example?'<div class="example-line">'+esc(current.example)+' <button type="button" class="secondary tiny-speak" id="speakExample" aria-label="朗读例句">🔊</button></div><div class="mini muted">'+esc(current.translation)+'</div>'+exampleCredit(current):''}</div><div class="rating">${['忘记了','有点难','记得','很熟悉'].map((n,r)=>`<button data-rate="${r}">${n}<small>${intervalText(intervals(state(current),r))}后</small></button>`).join('')}</div>`:'<button class="primary" id="reveal">显示答案</button>'}<div class="card-actions"><button class="secondary" id="skip">跳过</button><button class="secondary" data-edit="${esc(current.id)}">词条详情 / 校核</button></div>`:`<div class="empty"><h3>暂无符合条件的词</h3><p>调整筛选或添加单词</p><button class="secondary" data-page="library">查看词库</button></div>`;return `<div class="study-top"><h1>${page==='review'?'智能复习':pages[page]+'学习'}</h1><span class="mini muted">${pool().length} 词可练</span></div><div class="study-meta"><div><strong>${s.due}</strong><small>待复习</small></div><div><strong>${s.mastered}</strong><small>已掌握</small></div><div><strong>${s.total-s.mastered}</strong><small>未掌握</small></div></div><div class="study-layout"><section class="panel"><div class="toolbar"><select id="practiceMode" aria-label="练习方式">${opts(mode[page],modes)}</select><select id="studyFilter" aria-label="掌握状态">${opts(filters[page],statuses)}</select></div><div class="question-card">${card}</div></section></div>`}
 function intervalText(d){return d<1/24?Math.round(d*1440)+'分钟':d<1?Math.round(d*24)+'小时':Math.round(d*10)/10+'天'}
 function adminView(){
     let size=window.innerHeight<690?3:4,total=Math.max(1,Math.ceil(adminUsers.length/size));adminPage=Math.max(0,Math.min(adminPage,total-1));
@@ -167,10 +169,10 @@ function render(){
  const signed=!!(sessionReady&&conn?.token),learn=canLearn();
  $('#loginGate').hidden=signed;$('#app').hidden=!signed;$('#nav').hidden=!learn;$('#status').hidden=!signed;$('#settings').hidden=!signed;$('#gateSubmit').disabled=checkingSession;
  if(!signed){$('#app').innerHTML='';$('#nav').innerHTML='';return}
- nav();$('#app').innerHTML=page==='home'?home():page==='library'?library():page==='admin'?adminView():page==='locked'?lockedView():study()}
+ nav();$('#app').innerHTML=page==='home'?home():page==='library'?library():page==='admin'?adminView():page==='locked'?lockedView():study();postRenderMedia()}
 function openEditor(id){if(!needLogin())return;editing=id||null;let w=words.find(x=>x.id===id)||{kind:page==='verb'?'verb':'noun'};let f=$('#wordform');f.reset();for(let e of f.elements){if(e.name&&e.name in w){if(e.type==='checkbox')e.checked=!!w[e.name];else e.value=w[e.name]??''}}$('#editTitle').textContent=id?'编辑单词':'添加单词';$('#deleteWord').classList.toggle('hidden',!id);editFields();setEditStep(0);resetManual(w);$('#editor').showModal()}
 function setEditStep(n){editStep=Math.max(0,Math.min(3,n));$('#editorSteps').innerHTML=['基本','语法','例句','校核'].map((x,i)=>'<button type="button" data-step-button="'+i+'" class="'+(i===editStep?'active':'')+'">'+x+'</button>').join('');document.querySelectorAll('.editor-step').forEach(x=>x.classList.toggle('active',Number(x.dataset.step)===editStep));$('#stepPrev').disabled=editStep===0;$('#stepNext').disabled=editStep===3;$('#editor').scrollTop=0}
-function editFields(){let f=$('#wordform');$('#nounFields').classList.toggle('hidden',f.kind.value!=='noun');$('#verbFields').classList.toggle('hidden',f.kind.value!=='verb');$('#editorLinks').innerHTML=links(f.word.value)}
+function editFields(){let f=$('#wordform');$('#editorPhoto').hidden=!(editing&&f.kind.value==='noun');if(editing)$('#editorPhoto').dataset.pictureWord=editing;$('#nounFields').classList.toggle('hidden',f.kind.value!=='noun');$('#verbFields').classList.toggle('hidden',f.kind.value!=='verb');$('#editorLinks').innerHTML=links(f.word.value)}
 const colorDefaults={der:'#2563eb',die:'#b92749',das:'#198044'};let colors=get('deutsch.colors',colorDefaults);function applyColors(){for(let k of Object.keys(colorDefaults)){document.documentElement.style.setProperty('--'+k,colors[k]||colorDefaults[k]);$('#c'+k).value=colors[k]||colorDefaults[k]}}applyColors();
 for(let k of Object.keys(colorDefaults))$('#c'+k).addEventListener('input',e=>{colors[k]=e.target.value;applyColors();put('deutsch.colors',colors)});
 function persist(){} // 禁止访客模式及本地学习数据写入
@@ -179,7 +181,7 @@ async function responseJson(res){let txt=await res.text(),body;try{body=JSON.par
 function storeSession(){try{if(conn)sessionStorage.setItem('deutsch.session.v3',JSON.stringify({token:conn.token}));else sessionStorage.removeItem('deutsch.session.v3')}catch{}}
 function clearSession(){
  conn=null;sessionReady=false;checkingSession=false;storeSession();words=[];progress={};adminUsers=[];accountTarget=null;current=null;previous=null;editing=null;sessions=0;search='';page='home';
- cancelOCR();importRun++;importLooking=false;$('#parseImport').disabled=false;$('#importSave').disabled=false;clearTimeout(manualTimer);manualSeq++;manualDict=null;manualData=null;importRows=[];wikiMemory.clear();$('#importText').value='';
+ cancelOCR();importRun++;importLooking=false;$('#parseImport').disabled=false;$('#importSave').disabled=false;clearTimeout(manualTimer);manualSeq++;manualDict=null;manualData=null;importRows=[];wikiMemory.clear();sourceMemory.clear();hanAbort?.abort();pictureMemory.clear();picturePending.clear();pictureSeq++;pictureWord=null;speechLast='';window.speechSynthesis?.cancel?.();$('#importText').value='';
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#gateForm').password.value='';$('#gateMessage').textContent='请输入用户名和密码';render();
 }
 function checkResult(body,token){if(!body?.ok){if(body?.code==='SESSION_EXPIRED'&&conn&&conn.token===token){clearSession()}throw Error(body?.message||'请求失败')}return body}
@@ -220,7 +222,7 @@ function openAccount(target=null){accountTarget=target;let f=$('#accountForm');f
 function validPassword(p){return Array.from(p).length>=8&&new TextEncoder().encode(p).length<=72}
 $('#wordform').addEventListener('input',editFields);$('#wordform').addEventListener('submit',async e=>{e.preventDefault();if(busy||!needLogin())return;busy=true;let f=e.target,w={...(words.find(x=>x.id===editing)||{}),...Object.fromEntries(new FormData(f))};if(manualDict)w.dict_entry=manualDict;else delete w.dict_entry;w.word=w.word.trim();w.meaning=w.meaning.trim();if(!w.word||!w.meaning||w.word.length>200){busy=false;setEditStep(0);toast('请输入单词和释义（单词不超过 200 字符）');return}w.verified=f.verified.checked;w.verified_at=w.verified?new Date().toISOString():null;w.id=editing||crypto.randomUUID();if(w.kind!=='noun'){w.article='';w.plural=''}if(w.kind!=='verb'){for(let k of ['aux','participle','preterite','verbNote','conjugation'])w[k]=''}try{await saveWord(w);$('#editor').close();current=null;render();toast('已保存单词')}catch(err){toast(err.message)}finally{busy=false}});
 $('#deleteWord').addEventListener('click',async()=>{if(!canLearn()||!editing||busy||!confirm('删除该单词及学习记录？'))return;busy=true;try{if(conn)await dataOp('delete_word',{id:editing});words=words.filter(w=>w.id!==editing);delete progress[editing];if(!conn)persist();$('#editor').close();current=null;render();toast('已删除')}catch(e){toast(e.message)}finally{busy=false}});
-$('#settings').onclick=()=>{if(!sessionReady)return;let f=$('#connform');f.username.value=get('deutsch.connection',{}).username||'';f.password.value='';$('#connState').textContent=conn?'当前用户：'+conn.username:'尚未登录';f.classList.toggle('hidden',!!conn);$('#signedIn').classList.toggle('hidden',!conn);$('#manageUsers').classList.toggle('hidden',!conn||conn.role!=='admin'||conn.must_change);$('#config').showModal()};
+$('#settings').onclick=()=>{if(!sessionReady)return;let f=$('#connform');f.username.value=get('deutsch.connection',{}).username||'';f.password.value='';$('#connState').textContent=conn?'当前用户：'+conn.username:'尚未登录';f.classList.toggle('hidden',!!conn);$('#signedIn').classList.toggle('hidden',!conn);$('#manageUsers').classList.toggle('hidden',!conn||conn.role!=='admin'||conn.must_change);updateSourceCount();renderSpeechSettings();$('#config').showModal()};
 $('#gateForm').username.value=get('deutsch.connection',{}).username||'';
 $('#gateForm').onsubmit=async e=>{e.preventDefault();if(busy||checkingSession||sessionReady)return;busy=true;$('#gateSubmit').disabled=true;$('#gateMessage').textContent='正在登录…';try{await login(e.target)}catch(err){$('#gateMessage').textContent=err.message;toast(err.message)}finally{busy=false;render()}};
 $('#connform').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;try{await login(e.target)}catch(e){toast(e.message)}finally{busy=false}};
@@ -467,7 +469,8 @@ function parseWikiPage(p){
     let en=wikiUnique(trans.filter(t=>t.args[0]==='en').map(t=>wikiClean(t.args[1])),12);
     let meanings=wikiBlock(body,'Bedeutungen'),examples=wikiBlock(body,'Beispiele');
     let ipa=wikiUnique(ts.filter(t=>t.name==='Lautschrift').map(t=>wikiClean(t.args[0])),5).join(' / ');
-    let entry={pos,kind,article,plural:kind==='noun'?v['Nominativ Plural']||'':'',ipa,meaning_zh:zh,meaning_de:meanings,meaning_en:en,declension:decl,conjugation_forms:conj,conjugation:forms.filter(([,k])=>conj[k]).map(([a,k])=>a+' '+conj[k]).join('\n'),aux:v.Hilfsverb||'',participle:v['Partizip II']||'',preterite:v.Präteritum_ich||'',examples, synonyms:wikiBlock(body,'Synonyme'),antonyms:wikiBlock(body,'Gegenwörter'),etymology:wikiBlock(body,'Herkunft').slice(0,2),comparison:{positive:v.Positiv||'',comparative:v.Komparativ||'',superlative:v.Superlativ||''}};
+    let image_file=kind==='noun'?(Object.entries(v).find(([k,x])=>/^Bild(?:\s*\d+)?$/i.test(k)&&/\.(?:jpe?g|png|webp)$/i.test(x))?.[1]||''):'';
+    let entry={pos,kind,image_file,article,plural:kind==='noun'?v['Nominativ Plural']||'':'',ipa,meaning_zh:zh,meaning_de:meanings,meaning_en:en,declension:decl,conjugation_forms:conj,conjugation:forms.filter(([,k])=>conj[k]).map(([a,k])=>a+' '+conj[k]).join('\n'),aux:v.Hilfsverb||'',participle:v['Partizip II']||'',preterite:v.Präteritum_ich||'',examples, synonyms:wikiBlock(body,'Synonyme'),antonyms:wikiBlock(body,'Gegenwörter'),etymology:wikiBlock(body,'Herkunft').slice(0,2),comparison:{positive:v.Positiv||'',comparative:v.Komparativ||'',superlative:v.Superlativ||''}};
     if(pos&& (meanings.length||zh.length||overview))entries.push(entry);
   }
   return {format:'4.0',source:WIKI_SOURCE,license:WIKI_LICENSE,lemma:title,revision:Number(p.revid)||0,entries:entries.slice(0,20),references:wikiUnique(refs,5)};
@@ -476,8 +479,18 @@ function wikiSourceUrl(d){return 'https://de.wiktionary.org/wiki/'+encodeURIComp
 function wikiRevisionUrl(d){return 'https://de.wiktionary.org/w/index.php?oldid='+encodeURIComponent(String(d.revision||''))}
 function wikiSenseLabel(e,i){return (i+1)+'. '+(e.article?e.article+' ':'')+e.pos+(e.plural?' · '+e.plural:'')+' · '+(e.meaning_zh?.join('、')||e.meaning_de?.[0]||'待校核').slice(0,60)}
 function wikiToWord(d,e){
- let meaning=e.meaning_zh?.length?e.meaning_zh.join('；'):e.meaning_de?.length?'[德语释义，中文待补] '+e.meaning_de.slice(0,4).join('；'):'';
- return {word:d.lemma,kind:e.kind,article:e.article||'',plural:e.plural||'',meaning,en:e.meaning_en?.join('；')||'',ipa:e.ipa||'',aux:e.aux||'',participle:e.participle||'',preterite:e.preterite||'',conjugation:e.conjugation||'',example:e.examples?.[0]||'',translation:'',source:'Wiktionary · '+wikiSourceUrl(d)+' · '+WIKI_LICENSE+' · 自动提取，待校核',verified:false,dict_entry:{source:WIKI_SOURCE,license:WIKI_LICENSE,lemma:d.lemma,revision:d.revision,reference_revisions:d.reference_revisions||[],auto_extracted:true,entry:e}}
+ let wiki=d.source===WIKI_SOURCE,pack=d.resource_pack||{},meaning=e.meaning_zh?.length?e.meaning_zh.join('；'):e.meaning_de?.length?'[德语释义，中文待补] '+e.meaning_de.slice(0,4).join('；'):'';
+ // Use only clearly labelled reverse candidates, without assigning them to multiple senses.
+ if(!e.meaning_zh?.length&&d.entries.length===1&&pack.handedict?.records?.length)meaning=hanMeaning(d);
+ let example=d.entries.length===1?pack.tatoeba?.records?.[0]:null;
+ let saved={source:d.source,license:d.license,lemma:d.lemma,revision:d.revision,reference_revisions:d.reference_revisions||[],auto_extracted:true,entry:e,resource_pack:pack};
+ if(example)saved.selected_example=[example.de_id,example.zh_id];
+ let source=wiki?'Wiktionary · '+wikiSourceUrl(d)+' · '+WIKI_LICENSE:'开放词典候选，待人工校核';
+ if(meaning.startsWith('[汉德'))source+=' · HanDeDict 反向参考';
+ if(example)source+=' · Tatoeba 双语例句 #'+example.de_id+'/'+example.zh_id;
+ // Retain full provenance for all saved source records, trim optional grammar if necessary.
+ if(JSON.stringify(saved).length>26000){saved.entry={...e,etymology:[],examples:(e.examples||[]).slice(0,2),synonyms:[],antonyms:[],meaning_de:(e.meaning_de||[]).slice(0,4)}}
+ return {word:d.lemma,kind:e.kind,article:e.article||'',plural:e.plural||'',meaning,en:e.meaning_en?.join('；')||'',ipa:e.ipa||'',aux:e.aux||'',participle:e.participle||'',preterite:e.preterite||'',conjugation:e.conjugation||'',example:example?.de||e.examples?.[0]||'',translation:example?.zh||'',source:source+' · 自动提取，待校核',verified:false,dict_entry:saved}
 }
 
 const wikiMemory=new Map();
@@ -502,7 +515,7 @@ function wikiFlex(p){
  return out;
 }
 function wikiValid(d){return d?.format==='4.0'&&d.source===WIKI_SOURCE&&typeof d.lemma==='string'&&Number.isSafeInteger(d.revision)&&d.revision>0&&Array.isArray(d.entries)&&d.entries.length>0&&d.entries.every(e=>e&&typeof e.pos==='string'&&['noun','verb','other'].includes(e.kind)&&Array.isArray(e.meaning_de)&&Array.isArray(e.meaning_zh)&&Array.isArray(e.meaning_en)&&Array.isArray(e.examples)&&e.meaning_de.every(x=>typeof x==='string')&&e.meaning_zh.every(x=>typeof x==='string')&&e.meaning_en.every(x=>typeof x==='string')&&e.examples.every(x=>typeof x==='string'))}
-async function lookupWiki(raw){if(!canLearn())throw Error('请先登录');
+async function lookupWikiOnly(raw){if(!canLearn())throw Error('请先登录');
  let key=raw.trim().normalize('NFC');if(!key||key.length>200)return null;
  if(wikiMemory.has(key))return wikiMemory.get(key);
  let token=conn?.token,cached=await wikiCache('get',key,null,token);if(!canLearn()||conn?.token!==token)throw Error('登录已结束');if(wikiValid(cached?.data)){wikiMemory.set(key,cached.data);return cached.data}
@@ -522,22 +535,23 @@ async function lookupWiki(raw){if(!canLearn())throw Error('请先登录');
 }
 function wikiDetails(d,e){
  if(!d||!e)return '';
+ if(d.source!==WIKI_SOURCE)return resourceDetails(d,e);
  let sections=[['德语释义',e.meaning_de],['中文翻译',e.meaning_zh],['英语翻译',e.meaning_en],['音标',e.ipa],['名词变格',Object.entries(e.declension||{}).map(([k,v])=>k+': '+v)],['动词变位',e.conjugation],['其他时态',Object.entries(e.inflection||{}).filter(([k])=>k!=='Präsens').map(([k,v])=>k+': '+Object.values(v).join(' / '))],['形容词比较',Object.values(e.comparison||{}).filter(Boolean)],['例句',e.examples],['同义词',e.synonyms],['反义词',e.antonyms],['词源',e.etymology]];
- return '<details class="wiki-details"><summary>词典释义与语法详情</summary>'+sections.map(([k,v])=>{let s=Array.isArray(v)?v.join('；'):v;return s?'<p><b>'+esc(k)+'</b> '+esc(String(s))+'</p>':''}).join('')+'<p><a target="_blank" rel="noopener noreferrer" href="'+wikiSourceUrl(d)+'">Wiktionary 原词条</a> · <a target="_blank" rel="noopener noreferrer" href="'+wikiRevisionUrl(d)+'">来源版本与作者</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · 自动提取，有删节，待人工校核。</p>'+(e.flex_revision?'<p><a target="_blank" rel="noopener noreferrer" href="https://de.wiktionary.org/w/index.php?oldid='+encodeURIComponent(e.flex_revision)+'">动词变位来源版本</a></p>':'')+'</details>';
+ return '<details class="wiki-details"><summary>词典释义与语法详情</summary>'+sections.map(([k,v])=>{let s=Array.isArray(v)?v.join('；'):v;return s?'<p><b>'+esc(k)+'</b> '+esc(String(s))+'</p>':''}).join('')+'<p><a target="_blank" rel="noopener noreferrer" href="'+wikiSourceUrl(d)+'">Wiktionary 原词条</a> · <a target="_blank" rel="noopener noreferrer" href="'+wikiRevisionUrl(d)+'">来源版本与作者</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · 自动提取，有删节，待人工校核。</p>'+(e.flex_revision?'<p><a target="_blank" rel="noopener noreferrer" href="https://de.wiktionary.org/w/index.php?oldid='+encodeURIComponent(e.flex_revision)+'">动词变位来源版本</a></p>':'')+'</details>'+resourceDetails(d,e);
 }
 let manualDict=null,manualData=null,manualSeq=0,manualTimer,lastManualWord='';
 function resetManual(w){clearTimeout(manualTimer);manualSeq++;manualDict=w.dict_entry||null;manualData=null;lastManualWord=w.word||'';$('#manualWikiChoices').hidden=true;$('#manualWikiStatus').textContent=manualDict?'已保存词典资料':'只输入德语，自动查询词典';$('#manualWikiDetails').innerHTML=manualDict?wikiDetails(manualDict,manualDict.entry):''}
 function fillManual(d,e){
  let f=$('#wordform'),w=wikiToWord(d,e);manualDict=w.dict_entry;
  for(let [k,v] of Object.entries(w))if(k!=='dict_entry'&&f.elements.namedItem(k)){if(k==='verified')f.verified.checked=false;else f.elements.namedItem(k).value=v}
- lastManualWord=f.word.value;editFields();$('#manualWikiStatus').textContent='已补全 '+d.lemma+(e.meaning_zh.length?'':' · 词典暂无中文，保留德语释义');$('#manualWikiDetails').innerHTML=wikiDetails(d,e)
+ lastManualWord=f.word.value;editFields();$('#manualWikiStatus').textContent='已查询 '+d.lemma+(e.meaning_zh.length?'':w.meaning.startsWith('[汉德')?' · 汉德反向参考，待校核':' · 中文待补');$('#manualWikiDetails').innerHTML=wikiDetails(d,e)
 }
 async function manualLookup(force=false){if(!canLearn())return;
  let f=$('#wordform'),raw=f.word.value.trim(),seq=++manualSeq;if(!raw)return;
  if(force&&editing&&f.meaning.value&&!confirm('用词典资料更新本词释义和语法？'))return;
  let term=raw.replace(/^(der|die|das)\s+/i,'');$('#manualWikiStatus').textContent='正在查询 '+term+'…';$('#manualWikiChoices').hidden=true;
  try{let d=await lookupWiki(term);if(!canLearn()||seq!==manualSeq||!$('#editor').open||f.word.value.trim()!==raw||(!force&&f.meaning.value.trim()))return;
-  if(!d){$('#manualWikiStatus').textContent='未找到明确德语词条，可手工填写或修正拼写。';return}
+  if(!d){$('#manualWikiStatus').textContent='未找到明确词条，可手工填写或查阅其他来源。';$('#manualWikiDetails').innerHTML='<div class="source-links">'+links(term)+'</div><button type="button" class="secondary" data-open-sources>词典来源 / 准备开放词库</button>';return}
   manualData=d;let article=raw.match(/^(der|die|das)\s+/i)?.[1]?.toLowerCase(),matches=d.entries.filter(e=>article&&e.article===article);
   if(d.entries.length===1||matches.length===1){fillManual(d,matches.length===1?matches[0]:d.entries[0]);return}
   let s=$('#manualWikiChoices');s.innerHTML='<option value="">选择词性 / 词义</option>'+d.entries.map((e,i)=>'<option value="'+i+'">'+esc(wikiSenseLabel(e,i))+'</option>').join('');s.hidden=false;$('#manualWikiStatus').textContent='此词有多个词条，请选择。';
@@ -569,10 +583,10 @@ function batchCandidates(text){
   }
  }return rows;
 }
-function selectImport(r,d,e){let old=r.meaning,manual=r.manualMeaning;Object.assign(r,wikiToWord(d,e));if(manual)r.meaning=old;r.needsChoice=false;r.status=e.meaning_zh.length?'已补全':'德语释义，中文待补';r.lookupWord=r.word}
+function selectImport(r,d,e){let old=r.meaning,manual=r.manualMeaning;Object.assign(r,wikiToWord(d,e));if(manual)r.meaning=old;r.needsChoice=false;r.status=e.meaning_zh.length?'已补全':r.meaning.startsWith('[汉德')?'汉德反向参考，待校核':'中文待补';r.lookupWord=r.word}
 function spellingDistance(a,b){a=Array.from(a.toLowerCase());b=Array.from(b.toLowerCase());let prev=b.map((_,i)=>i+1);prev.unshift(0);for(let i=0;i<a.length;i++){let cur=[i+1];for(let j=0;j<b.length;j++)cur.push(Math.min(cur[j]+1,prev[j+1]+1,prev[j]+(a[i]===b[j]?0:1)));prev=cur}return prev[b.length]}
 async function wikiSuggestions(word){
- if(!canLearn()||word.length<2)return [];
+ if(!canLearn()||!sourcePrefs().wiktionary||word.length<2)return [];
  try{let q=new URLSearchParams({action:'query',list:'search',srsearch:word,srnamespace:'0',srlimit:'6',srinfo:'suggestion',format:'json',formatversion:'2',origin:'*'});let res=await fetch('https://de.wiktionary.org/w/api.php?'+q,{credentials:'omit',signal:AbortSignal.timeout(6000)});if(!res.ok)return [];let d=(await res.json()).query||{},sg=d.searchinfo?.suggestion;
  let results=[sg,...(d.search||[]).map(x=>x.title)];return [...new Set(results.filter(x=>typeof x==='string'&&x!==word&&/^[\p{L}\p{M}]+(?:[-'][\p{L}\p{M}]+)*$/u.test(x)&&spellingDistance(word,x)<=2))].slice(0,5)
  }catch{return []}
@@ -598,7 +612,7 @@ async function parseImport(){
 }
 function showImport(){
  let r=importRows[importIndex];if(!r)return;let root=$('#importItem');
- root.innerHTML='<p class="mini muted">'+esc(r.status||'')+'</p>'+(r.suggestions?.length?'<label class="field">可能的正确拼写<select id="isuggest"><option value="">选择建议（不会自动替换）</option>'+r.suggestions.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>':'')+'<div class="row"><label class="field grow">单词<input id="iw"></label><button class="secondary" id="iretry">重查</button></div>'+(r.options?.entries.length>1?'<label class="field">选择词条<select id="isense"><option value="">选择词性 / 词义</option>'+r.options.entries.map((e,i)=>'<option value="'+i+'">'+esc(wikiSenseLabel(e,i))+'</option>').join('')+'</select></label>':'')+'<div class="row"><label class="field grow">词性<select id="ik"><option value="other">其他 / 待确认</option><option value="noun">名词</option><option value="verb">动词</option></select></label><label class="field grow">冠词<select id="ia"><option value="">待确认</option><option>der</option><option>die</option><option>das</option></select></label></div><label class="field">释义（中文优先）<textarea id="im" rows="2"></textarea></label><div id="il">'+(r.dict_entry?wikiDetails(r.dict_entry,r.dict_entry.entry):links(r.word))+'</div><label class="row"><input type="checkbox" id="ikeep"> 保留此词</label>';
+ root.innerHTML='<p class="mini muted">'+esc(r.status||'')+'</p>'+(r.suggestions?.length?'<label class="field">可能的正确拼写<select id="isuggest"><option value="">选择建议（不会自动替换）</option>'+r.suggestions.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>':'')+'<div class="row"><label class="field grow">单词<input id="iw"></label><button type="button" class="secondary" id="speakImport" aria-label="朗读">🔊</button><button class="secondary" id="iretry">重查</button></div>'+(r.options?.entries.length>1?'<label class="field">选择词条<select id="isense"><option value="">选择词性 / 词义</option>'+r.options.entries.map((e,i)=>'<option value="'+i+'">'+esc(wikiSenseLabel(e,i))+'</option>').join('')+'</select></label>':'')+'<div class="row"><label class="field grow">词性<select id="ik"><option value="other">其他 / 待确认</option><option value="noun">名词</option><option value="verb">动词</option></select></label><label class="field grow">冠词<select id="ia"><option value="">待确认</option><option>der</option><option>die</option><option>das</option></select></label></div><label class="field">释义（中文优先）<textarea id="im" rows="2"></textarea></label><div id="il">'+(r.dict_entry?wikiDetails(r.dict_entry,r.dict_entry.entry):links(r.word))+'</div><label class="row"><input type="checkbox" id="ikeep"> 保留此词</label>';
  for(let [id,k] of [['iw','word'],['ik','kind'],['ia','article'],['im','meaning']]){
   $('#'+id).value=r[k]||'';$('#'+id).oninput=()=>{r[k]=$('#'+id).value;if(k==='meaning')r.manualMeaning=true;if(k==='word'&&r.word!==r.lookupWord){r.dict_entry=null;r.options=null;r.needsChoice=false;r.status='已修改，请重查';r.needsChoice=true;if($('#isense'))$('#isense').disabled=true;$('#il').innerHTML=links(r.word)}}
  }
@@ -615,6 +629,299 @@ $('#importSave').onclick=async()=>{if(!needLogin()||busy||ocrBusy||importLooking
  try{for(let r of rows){if(conn?.token!==session)throw Error('账号已切换');let {keep,options,needsChoice,status,lookupWord,manualMeaning,suggestions,...w}=r;w.word=w.word.trim();w.meaning=w.meaning.trim();if(w.kind!=='noun'){w.article='';w.plural=''}if(w.kind!=='verb')for(let k of ['aux','participle','preterite','conjugation'])w[k]='';await saveWord(w);r.keep=false;count++}$('#importDialog').close();current=null;render();toast('已保存 '+count+' 个单词')}catch(e){$('#importStatus').textContent='已保存 '+count+' 个；'+e.message;showImport()}finally{busy=false}
 };
 $('#importDialog').addEventListener('close',()=>{importRun++;importLooking=false;$('#parseImport').disabled=false;$('#importSave').disabled=false;cancelOCR()});
+
+
+// V4.2 source selection and open-source reference data. PONS and Netzverb are link-only.
+// No commercial credentials in GitHub/HTML; no scraping and no new Edge Function.
+const SOURCES={
+ pons:{name:'PONS',mode:'专业德汉词典 · 官方查阅'},
+ netzverb:{name:'Netzverb',mode:'名词变格 / 动词变位 · 官方查阅'},
+ handedict:{name:'HanDeDict',mode:'汉德开放词库 · 反向候选'},
+ tatoeba:{name:'Tatoeba',mode:'德中双语例句 · 开放 API'},
+ wiktionary:{name:'Wiktionary',mode:'释义与语法 · 自动查询'}
+};
+const HAN_REV='bcd2e40f5b53f18c29e959c10687a6821e0f0589';
+const HAN_URL='https://raw.githubusercontent.com/gugray/HanDeDict/'+HAN_REV+'/handedict.u8';
+const HAN_REPO='https://github.com/gugray/HanDeDict/blob/'+HAN_REV+'/handedict.u8';
+const HAN_LICENSE='CC BY-SA 3.0';
+function sourcePrefs(){let def=Object.fromEntries(Object.keys(SOURCES).map(k=>[k,true])),p=get('deutsch.sources.v42.'+(conn?.username||''),{});for(let k of Object.keys(def))if(typeof p[k]==='boolean')def[k]=p[k];return def}
+function sourceLink(name,word){
+ let q=encodeURIComponent(String(word||'').trim());
+ return {pons:'https://de.pons.com/%C3%BCbersetzung/deutsch-chinesisch/'+q,netzverb:'https://www.verbformen.de/?w='+q,handedict:'https://handedict.zydeo.net/en/search/'+q,tatoeba:'https://tatoeba.org/en/sentences/search?from=deu&to=cmn&query='+q,wiktionary:'https://de.wiktionary.org/wiki/'+q}[name]
+}
+function linkTag(label,url){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>'}
+function links(word){if(!String(word||'').trim())return '<span class="muted">输入单词后显示链接</span>';let p=sourcePrefs();return Object.keys(SOURCES).filter(k=>p[k]).map(k=>linkTag(SOURCES[k].name,sourceLink(k,word))).join('')||'<span class="muted">未启用外部资源</span>'}
+function updateSourceCount(){let el=$('#sourceCount');if(el)el.textContent=Object.values(sourcePrefs()).filter(Boolean).length+' 项已启用'}
+let sourceMemory=new Map();
+async function sourceRPC(source,action,key,data,token){
+ if(!canLearn()||!token||conn?.token!==token)return null;
+ try{let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/deutsch_source_operation',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(6000),body:JSON.stringify({p_token:token,p_action:action,p_payload:{source,key,...(data?{data}:{})}})});if(!r.ok)return null;let x=await r.json();if(x.code==='SESSION_EXPIRED'&&conn?.token===token)clearSession();return x.ok?x:null}catch{return null}
+}
+function validSourcePack(d,source,key){
+ if(!d||d.source!==source||d.key!==key||d.format!=='4.2'||!Array.isArray(d.records)||!d.records.length||d.records.length>12)return false;
+ if(source==='handedict')return d.license===HAN_LICENSE&&d.revision===HAN_REV&&d.records.every(r=>r&&typeof r.simplified==='string'&&typeof r.gloss==='string'&&typeof r.id==='string'&&Array.isArray(r.authors)&&r.authors.every(a=>typeof a==='string'));
+ return d.records.every(r=>r&&typeof r.de==='string'&&typeof r.zh==='string'&&Number.isSafeInteger(r.de_id)&&Number.isSafeInteger(r.zh_id)&&['CC BY 2.0 FR','CC0 1.0'].includes(r.de_license)&&['CC BY 2.0 FR','CC0 1.0'].includes(r.zh_license)&&typeof r.de_author==='string'&&typeof r.zh_author==='string')
+}
+async function getSourcePack(source,key,load){
+ let memkey=source+'|'+key,token=conn?.token;if(sourceMemory.has(memkey))return {data:sourceMemory.get(memkey),status:'缓存'};
+ let cached=await sourceRPC(source,'get',key,null,token);if(!canLearn()||conn?.token!==token)throw Error('登录已结束');
+ if(validSourcePack(cached?.data,source,key)){sourceMemory.set(memkey,cached.data);return {data:cached.data,status:'公共缓存'}}
+ try{let result=await load(key);if(!canLearn()||conn?.token!==token)throw Error('登录已结束');if(validSourcePack(result.data,source,key)){
+   if(sourceMemory.size>=120)sourceMemory.delete(sourceMemory.keys().next().value);sourceMemory.set(memkey,result.data);
+   void sourceRPC(source,'put',key,result.data,token)
+ }return result}catch{return {data:null,status:'暂时无法查询'}}
+}
+// HanDeDict: current source file includes revision history. Read only current uncommented rows.
+// Index whole German glosses, never substring-match a longer German word.
+function hanGlosses(raw){
+ let pieces=[],part='',depth=0;
+ for(let c of raw){if(c==='('||c==='[')depth++;else if(c===')'||c===']')depth=Math.max(0,depth-1);if((c==='/'||c===','||c===';')&&!depth){if(part.trim())pieces.push(part.trim());part=''}else part+=c}
+ if(part.trim())pieces.push(part.trim());
+ let out=[];for(let gloss of pieces){
+  if(gloss.length>500||/^(Bsp\.|siehe|vgl\.|auch:)/i.test(gloss))continue;
+  // Remove inline usage notes only for the lookup key; keep the actual original gloss for audit.
+  let key=gloss.replace(/\([^()]*\)/g,' ').replace(/\[[^\]]*\]/g,' ').replace(/^(der|die|das|ein|eine)\s+/i,'').replace(/\s+/g,' ').trim().normalize('NFC');
+  if(!/^[\p{L}\p{M}][\p{L}\p{M}’' -]{0,90}$/u.test(key))continue;
+  if(!out.some(x=>x.key===key))out.push({key,gloss})
+ }return out
+}
+function hanParser(){
+ let id='',authors=[],deleted=false,headerLicense=false,version='';
+ return {line(line){
+  line=line.replace(/^\uFEFF/,'').trim();if(!line)return null;
+  if(line.startsWith('# Lizenz:'))headerLicense=/CC-BY-SA 3\.0/i.test(line);
+  if(line.startsWith('# Datenstand:'))version=line.slice(13).trim();
+  if(line.startsWith('# ID-')){id=line.slice(5).trim();authors=[];deleted=false;return null}
+  if(line.startsWith('# Ver ')){let m=line.match(/^# Ver \S+ (\S+) (\S+)/);if(m){if(!authors.includes(m[1]))authors.push(m[1]);deleted=/Stat-(Del|Deleted|Removed)/i.test(m[2])}return null}
+  if(line.startsWith('#')||!id||deleted||!headerLicense)return null;
+  let m=line.match(/^(\S+)\s+(\S+)\s+\[([^\]]+)\]\s+\/(.*)\/$/);if(!m)return null;
+  let glosses=hanGlosses(m[4]);if(!glosses.length||m[2].length>100||id.length>50)return null;
+  return {id,simplified:m[2],traditional:m[1],pinyin:m[3].slice(0,160),authors:authors.slice(),keys:glosses.map(x=>x.key),glosses}
+ },valid:()=>headerLicense,version:()=>version}
+}
+let hanDBPromise=null,hanPreparing=false,hanAbort=null;
+function openHanDB(){
+ if(!window.indexedDB)return Promise.reject(Error('浏览器不支持离线词库'));
+ if(!hanDBPromise)hanDBPromise=new Promise((resolve,reject)=>{
+  let request=indexedDB.open('deutsch-handedict-v42',1);request.onupgradeneeded=()=>{let db=request.result;db.createObjectStore('meta');let store=db.createObjectStore('entries',{keyPath:'id'});store.createIndex('byGerman','keys',{multiEntry:true})};request.onsuccess=()=>resolve(request.result);request.onerror=()=>{hanDBPromise=null;reject(request.error)}
+ });return hanDBPromise
+}
+function idbRequest(req){return new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)})}
+function txDone(tx){return new Promise((ok,no)=>{tx.oncomplete=()=>ok();tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error||Error('存储中断'))})}
+async function hanMeta(){try{let db=await openHanDB();return await idbRequest(db.transaction('meta','readonly').objectStore('meta').get('ready'))}catch{return null}}
+async function hanWrite(db,entries){
+ let tx=db.transaction('entries','readwrite'),done=txDone(tx),st=tx.objectStore('entries');for(let e of entries)st.put(e);await done
+}
+async function hanPrepare(){
+ if(!canLearn()||hanPreparing)return;
+ if(!confirm('首次准备 HanDeDict 会下载开源原始词库（解压约62MB），建议使用 Wi-Fi。只需要准备一次。继续？'))return;
+ hanPreparing=true;let token=conn.token;hanAbort=new AbortController();let status=$('#hanStatus');$('#hanPrepare').disabled=true;$('#hanCancel').hidden=false;
+ try{
+  status.textContent='正在准备开放词库…';let db=await openHanDB(),tx=db.transaction(['meta','entries'],'readwrite'),done=txDone(tx);tx.objectStore('meta').delete('ready');tx.objectStore('entries').clear();await done;
+  let res=await fetch(HAN_URL,{credentials:'omit',signal:hanAbort.signal});if(!res.ok||!res.body)throw Error('原始词库不可用');
+  let reader=res.body.getReader(),decoder=new TextDecoder(),parser=hanParser(),buffer='',bytes=0,cnt=0,batch=[];
+  async function line(s){let r=parser.line(s);if(r){batch.push(r);cnt++;if(batch.length>=750){await hanWrite(db,batch);batch=[];status.textContent='准备中 · '+cnt.toLocaleString()+' 个词条 / '+(bytes/1048576).toFixed(1)+' MB';await new Promise(r=>setTimeout(r,0))}}}
+  for(;;){if(!canLearn()||conn?.token!==token||hanAbort.signal.aborted)throw Error('已取消');let {done,value}=await reader.read();if(done)break;bytes+=value.length;buffer+=decoder.decode(value,{stream:true});let parts=buffer.split('\n');buffer=parts.pop();for(let i=0;i<parts.length;i++){let r=parser.line(parts[i]);if(r){batch.push(r);cnt++;if(batch.length>=750){await hanWrite(db,batch);batch=[];status.textContent='准备中 · '+cnt.toLocaleString()+' 个词条 / '+(bytes/1048576).toFixed(1)+' MB';await new Promise(r=>setTimeout(r,0))}}}if(buffer.length>200000)throw Error('源文件格式异常')}
+  buffer+=decoder.decode();if(buffer.trim())await line(buffer);if(batch.length)await hanWrite(db,batch);if(!parser.valid()||cnt<10000)throw Error('词库资料不完整或授权变化');
+  if(!canLearn()||conn?.token!==token||hanAbort.signal.aborted)throw Error('已取消');
+  let tx2=db.transaction('meta','readwrite'),end=txDone(tx2);tx2.objectStore('meta').put({revision:HAN_REV,version:parser.version(),count:cnt,license:HAN_LICENSE},'ready');await end;
+  sourceMemory.clear();status.textContent='已准备 '+cnt.toLocaleString()+' 条 · 本设备可直接查词';
+ }catch(e){status.textContent='准备未完成：'+(e.name==='AbortError'?'已取消':e.message||'连接失败')+'。可重新准备。'}finally{hanPreparing=false;hanAbort=null;$('#hanPrepare').disabled=false;$('#hanCancel').hidden=true}
+}
+async function localHan(key){
+ let meta=await hanMeta();if(!meta||meta.revision!==HAN_REV)return {data:null,status:'尚未准备本设备词库'};
+ let db=await openHanDB(),store=db.transaction('entries','readonly').objectStore('entries');
+ let hits=await idbRequest(store.index('byGerman').getAll(key,60)),records=[],seen=new Set();
+ hits.sort((a,b)=>{let rank=x=>{let g=x.glosses.find(y=>y.key===key)?.gloss||'',n=Array.from(x.simplified).length;return (g.replace(/\s*\((S|V|Adj|Adv)\)\s*$/,'')===key?0:8)+(n>=2&&n<=4?0:n===1?3:5)};return rank(a)-rank(b)});
+ for(let h of hits){let gloss=h.glosses.find(g=>g.key===key);if(!gloss||seen.has(h.simplified))continue;seen.add(h.simplified);records.push({id:h.id,simplified:h.simplified,traditional:h.traditional,pinyin:h.pinyin,gloss:gloss.gloss,authors:h.authors});if(records.length>=8)break}
+ return {data:records.length?{format:'4.2',source:'handedict',key,license:HAN_LICENSE,revision:HAN_REV,version:meta.version,records}:null,status:records.length?'本地开放词库':'无精确反向匹配'}
+}
+// Only directly linked, approved DE/ZH sentence pairs with recorded authors and supported licenses.
+function parseTatoeba(json,key){
+ let wanted=key.normalize('NFC').toLocaleLowerCase('de'),known=new Set(['CC BY 2.0 FR','CC0 1.0']),records=[];
+ for(let s of json?.data||[]){
+  if(s.lang!=='deu'||s.is_unapproved||!Number.isSafeInteger(s.id)||!known.has(s.license)||!s.owner||typeof s.text!=='string'||s.text.length>350)continue;
+  let tokens=(s.text.normalize('NFC').match(/[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*/gu)||[]).map(t=>t.toLocaleLowerCase('de'));
+  if(!tokens.includes(wanted))continue; // no stemming matches such as 'Hau' for 'Haus'
+  let zh=(s.translations||[]).filter(t=>t.lang==='cmn'&&t.is_direct===true&&!t.is_unapproved&&known.has(t.license)&&t.owner&&Number.isSafeInteger(t.id)&&typeof t.text==='string'&&t.text.length<=350).sort((a,b)=>(b.script==='Hans')-(a.script==='Hans'))[0];
+  if(!zh)continue;records.push({de_id:s.id,zh_id:zh.id,de:s.text,zh:zh.text,de_author:s.owner,zh_author:zh.owner,de_license:s.license,zh_license:zh.license,script:zh.script||''});if(records.length>=4)break
+ }
+ return records
+}
+async function loadTatoeba(key){
+ const q=new URLSearchParams({lang:'deu',q:key,'trans:lang':'cmn',sort:'relevance',limit:'30'});
+ let res=await fetch('https://api.tatoeba.org/v1/sentences?'+q,{credentials:'omit',signal:AbortSignal.timeout(11000)});if(!res.ok)throw Error('例句服务暂不可用');
+ let records=parseTatoeba(await res.json(),key);
+ return {data:records.length?{format:'4.2',source:'tatoeba',key,records}:null,status:records.length?'开放双语例句':'无直接双语例句'}
+}
+function sourceStatus(name,result){return result?.status||'未启用'}
+async function lookupWiki(raw){
+ if(!canLearn())throw Error('请先登录');let key=String(raw).trim().normalize('NFC');if(!key||key.length>200)return null;
+ let prefs=sourcePrefs(),token=conn.token,d=null,wikiStatus='未启用';
+ if(prefs.wiktionary){try{d=await lookupWikiOnly(key);wikiStatus=d?'已找到词条':'无明确词条'}catch{wikiStatus='连接失败'}}
+ if(!canLearn()||conn?.token!==token)throw Error('登录已结束');
+ let lemma=d?.lemma||key;
+ let [han,tato]=await Promise.all([prefs.handedict?getSourcePack('handedict',lemma,localHan):null,prefs.tatoeba?getSourcePack('tatoeba',lemma,loadTatoeba):null]);
+ if(!canLearn()||conn?.token!==token)throw Error('登录已结束');
+ let pack={handedict:han?.data||null,tatoeba:tato?.data||null,status:{wiktionary:wikiStatus,handedict:sourceStatus('handedict',han),tatoeba:sourceStatus('tatoeba',tato),pons:prefs.pons?'官方查阅':'未启用',netzverb:prefs.netzverb?'官方查阅':'未启用'}};
+ // Keep source results separate rather than silently combining unrelated meanings.
+ if(d)return {...d,resource_pack:pack};
+ if(!han?.data&&!tato?.data)return null;
+ return {format:'4.2',source:han?.data?'HanDeDict':'Tatoeba',license:han?.data?HAN_LICENSE:'分句许可',lemma,revision:han?.data?HAN_REV:0,resource_pack:pack,entries:[{pos:'待确认',kind:'other',meaning_zh:[],meaning_de:[],meaning_en:[],examples:[],article:'',plural:''}]}
+}
+function hanMeaning(d){let records=d.resource_pack?.handedict?.records||[];return records.length?'[汉德反向参考，待校核] '+records.slice(0,5).map(x=>x.simplified).join('；'):''}
+function licenseLink(license){return license==='CC0 1.0'?'https://creativecommons.org/publicdomain/zero/1.0/':license==='CC BY 2.0 FR'?'https://creativecommons.org/licenses/by/2.0/fr/':license==='CC BY-SA 3.0'?'https://creativecommons.org/licenses/by-sa/3.0/':'https://creativecommons.org/licenses/by-sa/4.0/'}
+function resourceDetails(d,e){
+ let p=d?.resource_pack||{},han=p.handedict,ta=p.tatoeba,word=d?.lemma||'',status=p.status||{};
+ let chips=Object.keys(SOURCES).map(k=>'<span class="tag '+(status[k]&&status[k]!=='未启用'?'verify':'')+'">'+esc(SOURCES[k].name)+' · '+esc(status[k]||'未查询')+'</span>').join('');
+ let netzPDF=sourcePrefs().netzverb&&['noun','verb'].includes(e?.kind)?linkTag('Netzverb 语法表 PDF · OER','https://www.verbformen.de/'+(e.kind==='noun'?'deklination/substantive/':'konjugation/')+encodeURIComponent(word)+'.pdf'):'';
+ let html='<div class="multi-source-links"><div class="source-links">'+links(word)+(netzPDF||'')+'</div><details class="wiki-details"><summary>多词典资料与来源</summary><div class="source-tags">'+chips+'</div>';
+ if(han?.records?.length){
+ html+='<h4>HanDeDict 中文反向候选（未按词义匹配）</h4>'+han.records.map((r,i)=>'<div class="source-item"><div><b>'+esc(r.simplified)+'</b> '+esc(r.pinyin||'')+'<span class="mini muted"> · '+esc(r.gloss)+'</span></div><button type="button" class="secondary source-adopt" data-han-use="'+i+'">采用此候选</button><p class="mini muted">来源：'+linkTag('HanDeDict 原始数据',HAN_REPO)+' · 条目 '+esc(r.id)+' · 作者 '+esc(r.authors.join('、')||'HanDeDict 社区')+' · '+linkTag(han.license,licenseLink(han.license))+' · 反向索引，已删节</p></div>').join('')
+ }else if(status.handedict==='尚未准备本设备词库'){html+='<p class="muted mini">HanDeDict 尚未准备。可在词典来源设置中一次性下载后自动查询。</p><button class="secondary" type="button" data-open-sources>准备开放词库</button>'}
+ if(ta?.records?.length){
+ html+='<h4>Tatoeba 德中例句（未按词义匹配）</h4>'+ta.records.map((r,i)=>'<div class="source-item"><b>'+esc(r.de)+'</b><p>'+esc(r.zh)+'</p><button type="button" class="secondary source-adopt" data-tato-use="'+i+'">采用此例句</button><p class="mini muted">德文 '+linkTag('#'+r.de_id+' · '+r.de_author,'https://tatoeba.org/en/sentences/show/'+r.de_id)+' · '+linkTag(r.de_license,licenseLink(r.de_license))+'；中文 '+linkTag('#'+r.zh_id+' · '+r.zh_author,'https://tatoeba.org/en/sentences/show/'+r.zh_id)+' · '+linkTag(r.zh_license,licenseLink(r.zh_license))+'</p></div>').join('')
+ }
+ html+='<p class="mini muted">PONS / Netzverb 为独立查阅入口，不自动复制、缓存或使用其未授权内容。开放来源资料仍须校核。</p></details></div>';return html
+}
+async function openSources(){
+ if(!canLearn()||$('#sourcesDialog').open)return;let p=sourcePrefs(),root=$('#sourceSettings');root.innerHTML=Object.entries(SOURCES).map(([k,v])=>'<label class="source-setting"><input type="checkbox" data-source-pref="'+k+'" '+(p[k]?'checked':'')+'><span><b>'+esc(v.name)+'</b><small>'+esc(v.mode)+'</small></span></label>').join('');
+ $('#sourcesDialog').showModal();let meta=await hanMeta();if(!hanPreparing)$('#hanStatus').textContent=meta?.revision===HAN_REV?'已准备 '+Number(meta.count).toLocaleString()+' 条 · '+(meta.version||'固定版本'):'未准备 · 一次性下载原始数据约62MB（解压后），建议 Wi-Fi。';
+}
+$('#sourceSettings').addEventListener('change',e=>{let k=e.target.dataset.sourcePref;if(!canLearn()||!SOURCES[k])return;let pref=sourcePrefs();pref[k]=e.target.checked;put('deutsch.sources.v42.'+conn.username,pref);updateSourceCount()});
+$('#sourcesOpen').onclick=openSources;$('#importSources').onclick=openSources;$('#hanPrepare').onclick=hanPrepare;$('#hanCancel').onclick=()=>hanAbort?.abort();
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b||!canLearn())return;
+ if(b.hasAttribute('data-open-sources')){void openSources();return}
+ let batch=$('#importDialog').open&&$('#importReview').hidden===false,record=batch?importRows[importIndex]:null,d=batch?record?.dict_entry:manualDict;
+ if(!d?.resource_pack)return;
+ if(b.dataset.hanUse!==undefined){let r=d.resource_pack.handedict?.records?.[Number(b.dataset.hanUse)];if(!r)return;let val=r.simplified;
+  if(batch){record.meaning=val;record.manualMeaning=true;record.verified=false;$('#im').value=val;record.source=(record.source||'')+' · 中文选自 HanDeDict '+r.id;record.dict_entry.selected_han=r.id}
+  else {let f=$('#wordform');f.meaning.value=val;f.verified.checked=false;f.source.value=(f.source.value||'')+' · 中文选自 HanDeDict '+r.id;manualDict.selected_han=r.id}
+  toast('已采用候选中文释义，待校核')
+ }else if(b.dataset.tatoUse!==undefined){let r=d.resource_pack.tatoeba?.records?.[Number(b.dataset.tatoUse)];if(!r)return;
+  if(batch){record.example=r.de;record.translation=r.zh;record.dict_entry.selected_example=[r.de_id,r.zh_id];record.source=(record.source||'')+' · Tatoeba #'+r.de_id+'/'+r.zh_id;record.verified=false}
+  else{let f=$('#wordform');f.example.value=r.de;f.translation.value=r.zh;f.verified.checked=false;manualDict.selected_example=[r.de_id,r.zh_id];f.source.value=(f.source.value||'')+' · Tatoeba #'+r.de_id+'/'+r.zh_id}
+  toast('已采用双语例句，待校核')
+ }
+});
+
+
+// V4.2 local German audio: uses browser/system German voice, no exposed service key.
+let speechLast='',speechUtterance=null;
+function speechSettings(){let p=get('deutsch.speech.v42.'+(conn?.username||''),{});return {auto:p.auto!==false,rate:p.rate===0.8?0.8:1,voice:typeof p.voice==='string'?p.voice:''}}
+function germanVoices(){return (window.speechSynthesis?.getVoices?.()||[]).filter(v=>/^de(?:-|$)/i.test(v.lang))}
+function speakGerman(text,automatic=false){
+ if(!canLearn()||!text||!String(text).trim())return;
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){if(!automatic)toast('当前浏览器不支持朗读，请使用系统浏览器。');return}
+ let settings=speechSettings(),voices=germanVoices(),voice=voices.find(v=>v.voiceURI===settings.voice)||voices.find(v=>v.lang.toLowerCase()==='de-de'&&v.localService)||voices.find(v=>v.lang.toLowerCase()==='de-de')||voices[0];
+ let u=new SpeechSynthesisUtterance(String(text).trim().slice(0,400));u.lang=voice?.lang||'de-DE';if(voice)u.voice=voice;u.rate=settings.rate;u.onerror=()=>{if(!automatic)toast('朗读不可用，请检查系统德语语音或声音设置。')};speechUtterance=u;window.speechSynthesis.cancel();window.speechSynthesis.speak(u)
+}
+function renderSpeechSettings(){let p=speechSettings();$('#speechAuto').checked=p.auto;$('#speechRate').value=String(p.rate);let vs=germanVoices();$('#speechVoice').innerHTML='<option value="">自动选择德语</option>'+vs.map(v=>'<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' · '+esc(v.lang)+'</option>').join('');$('#speechVoice').value=vs.some(v=>v.voiceURI===p.voice)?p.voice:'';$('#speechHint').textContent=vs.length?vs.length+' 个可用德语语音':'若无德语语音，请在手机系统设置中安装德语朗读语音。'}
+function saveSpeechSettings(){if(!canLearn())return;put('deutsch.speech.v42.'+conn.username,{auto:$('#speechAuto').checked,rate:Number($('#speechRate').value),voice:$('#speechVoice').value})}
+for(let id of ['speechAuto','speechRate','speechVoice'])$('#'+id).onchange=saveSpeechSettings;
+$('#speechTest').onclick=()=>speakGerman('Guten Tag! Deutsch lernen.');
+window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if($('#config').open)renderSpeechSettings()});
+function exampleCredit(w){let ids=w.dict_entry?.selected_example,r=w.dict_entry?.resource_pack?.tatoeba?.records?.find(x=>ids?.[0]===x.de_id&&ids?.[1]===x.zh_id&&x.de===w.example&&x.zh===w.translation);if(!r)return '';return '<div class="mini muted">Tatoeba · '+linkTag(r.de_author,'https://tatoeba.org/en/sentences/show/'+r.de_id)+' ('+esc(r.de_license)+') · '+linkTag(r.zh_author,'https://tatoeba.org/en/sentences/show/'+r.zh_id)+' ('+esc(r.zh_license)+')</div>'}
+function readHeadword(w,hideArticle=false){return [hideArticle?'':art(w),w.word].filter(Boolean).join(' ')}
+function speakStudyPrompt(automatic=false){if(!current)return;speakGerman(readHeadword(current,exercise()==='article'),automatic)}
+function postRenderMedia(){
+ if(!canLearn())return;
+ if(['noun','verb','review'].includes(page)&&current){
+  let key=current.id+'|'+exercise();
+  if(key!==speechLast){speechLast=key;if(speechSettings().auto)speakStudyPrompt(true)}
+  if(current.kind==='noun')void renderNounPhoto(current)
+ }else speechLast=''
+}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b||!canLearn())return;
+ if(b.id==='speakPrompt'){speakStudyPrompt();return}
+ if(b.id==='speakAnswer'&&current&&revealed){
+  let m=exercise(),text=m==='meaning'?readHeadword(current):m==='article'?readHeadword(current):m==='plural'?current.plural:m==='perfect'?[current.aux,current.participle].join(' '):m==='preterite'?current.preterite:current.conjugation;
+  speakGerman(text||readHeadword(current));return
+ }
+ if(b.id==='speakExample'&&current){speakGerman(current.example||current.word);return}
+ if(b.id==='speakEditor'){let f=$('#wordform');speakGerman([f.kind.value==='noun'?f.article.value:'',f.word.value].filter(Boolean).join(' '));return}
+ if(b.id==='speakImport'){let r=importRows[importIndex];if(r)speakGerman(readHeadword(r));return}
+ if(b.dataset.speakWord){let w=words.find(x=>x.id===b.dataset.speakWord);if(w)speakGerman(readHeadword(w));return}
+ if(b.dataset.pictureWord){let w=words.find(x=>x.id===b.dataset.pictureWord);if(w)void openPicture(w);return}
+});
+let pictureMemory=new Map(),picturePending=new Map(),pictureWord=null,pictureChoices=[],pictureSeq=0;
+async function imageRPC(action,id,image){
+ if(!canLearn())throw Error('请先登录');let token=conn.token;
+ let res=await fetch(SUPABASE_URL+'/rest/v1/rpc/deutsch_word_image_operation',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(15000),body:JSON.stringify({p_token:token,p_action:action,p_payload:{id,...(image?{image}:{})}})});
+ let data=await responseJson(res);checkResult(data,token);if(!canLearn()||conn?.token!==token)throw Error('登录已结束');return data
+}
+function allowedCommons(x){return x?.kind==='commons'&&/^https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(x.url||'')&&/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(x.page||'')&&/^(CC BY(-SA)? [1-4]\.[0-9]|CC0 1\.0|Public domain)$/.test(x.license||'')&&/^https:\/\/creativecommons\.org\//.test(x.license_url||'')&&typeof x.author==='string'&&x.author.length>0&&x.author.length<=500}
+function imageMarkup(img,compact=false){
+ if(img?.kind==='upload'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img.data||''))return '<div class="noun-picture"><img alt="个人名词图片" src="'+esc(img.data)+'"><span class="mini muted">个人图片</span></div>';
+ if(allowedCommons(img))return '<div class="noun-picture"><img alt="词汇参考图片" loading="lazy" referrerpolicy="no-referrer" src="'+esc(img.url)+'"><span class="mini muted">'+linkTag(compact?'图片来源':img.title||'图片来源',img.page)+' · '+esc(img.author)+' · '+linkTag(img.license,img.license_url)+'</span></div>';
+ return ''
+}
+function metadataText(html){return new DOMParser().parseFromString(String(html||''),'text/html').body.textContent.replace(/\s+/g,' ').trim()}
+function parseCommons(json){
+ let out=[];for(let page of json?.query?.pages||[]){
+  let i=page.imageinfo?.[0],m=i?.extmetadata||{};if(!i||!/^image\/(jpeg|png|webp)$/.test(i.mime||''))continue;
+  let short=metadataText(m.LicenseShortName?.value),license=short==='CC0'?'CC0 1.0':short;
+  let lic=(m.LicenseUrl?.value||'').replace(/^http:\/\//,'https://');
+  if(license==='Public domain'&&!lic)lic='https://creativecommons.org/publicdomain/mark/1.0/';
+  if(license==='CC0 1.0'&&!lic)lic='https://creativecommons.org/publicdomain/zero/1.0/';
+  let img={kind:'commons',url:String(i.thumburl||i.url||'').split('?')[0],page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(String(page.title||'')).replace('%3A',':'),title:String(page.title||'').replace(/^File:/,''),author:metadataText(m.Artist?.value)||metadataText(m.Credit?.value)||'',license,license_url:lic};
+  if(allowedCommons(img))out.push(img)
+ }return out.slice(0,6)
+}
+async function commonsImages(word,file=''){
+ let q=new URLSearchParams({action:'query',prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'400',format:'json',formatversion:'2',origin:'*'});
+ if(file)q.set('titles','File:'+file.replace(/^File:|^Datei:/i,''));else Object.entries({generator:'search',gsrnamespace:'6',gsrlimit:'6',gsrsearch:word+' filetype:bitmap'}).forEach(([k,v])=>q.set(k,v));
+ let r=await fetch('https://commons.wikimedia.org/w/api.php?'+q,{credentials:'omit',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('图片查询暂不可用');return parseCommons(await r.json())
+}
+async function getWordImage(w){
+ let id=w.id,token=conn?.token;if(pictureMemory.has(id))return pictureMemory.get(id);
+ if(picturePending.has(id))return picturePending.get(id);
+ let job=(async()=>{
+  let result=await imageRPC('get',id),img=result.image;
+  if(img===null||img===undefined){let file=w.dict_entry?.entry?.image_file;
+   if(!file&&w.dict_entry?.source===WIKI_SOURCE&&sourcePrefs().wiktionary){try{let fresh=await wikiFetch(w.word);if(fresh){let d=parseWikiPage(fresh);let e=d.entries.find(x=>x.kind==='noun'&&(!w.article||x.article===w.article));file=e?.image_file||''}}catch{}}
+   if(file&&sourcePrefs().wiktionary){try{img=(await commonsImages(w.word,file))[0]||null}catch{img=null}}
+  }
+  if(canLearn()&&conn?.token===token){if(pictureMemory.size>=30)pictureMemory.delete(pictureMemory.keys().next().value);pictureMemory.set(id,img||null)}
+  return img||null
+ })();picturePending.set(id,job);
+ try{return await job}finally{if(picturePending.get(id)===job)picturePending.delete(id)}
+}
+async function renderNounPhoto(w){
+ let slot=$('#studyPicture');if(!slot||!w||w.kind!=='noun')return;let token=conn?.token;
+ try{let img=await getWordImage(w);if(!canLearn()||conn?.token!==token||current?.id!==w.id||$('#studyPicture')!==slot)return;
+  slot.innerHTML=(imageMarkup(img,true)?imageMarkup(img,true)+'<button class="secondary picture-empty" data-picture-word="'+esc(w.id)+'">更换 / 删除图片</button>':'')||'<button class="secondary picture-empty" data-picture-word="'+esc(w.id)+'">＋ 选择名词图片</button>';
+ }catch{if(canLearn()&&current?.id===w.id&&$('#studyPicture')===slot)slot.innerHTML='<button class="secondary picture-empty" data-picture-word="'+esc(w.id)+'">图片设置</button>'}
+}
+async function openPicture(w){
+ if(!canLearn()||w.kind!=='noun')return;pictureWord=w;pictureChoices=[];let seq=++pictureSeq;$('#pictureTitle').textContent=w.word+' · 图片';$('#pictureStatus').textContent='正在读取图片…';$('#pictureCurrent').innerHTML='';$('#pictureChoices').innerHTML='';$('#pictureSearch').value=w.word;$('#pictureDialog').showModal();
+ try{let im=await getWordImage(w);if(seq!==pictureSeq||!$('#pictureDialog').open)return;$('#pictureCurrent').innerHTML=imageMarkup(im)||'<p class="mini muted">暂无图片</p>';$('#pictureStatus').textContent='可选用 Commons 开放许可图片或上传自己的照片。'}catch(e){if(seq===pictureSeq)$('#pictureStatus').textContent='读取失败：'+e.message}
+}
+$('#pictureDialog').addEventListener('close',()=>{pictureSeq++;pictureWord=null;pictureChoices=[]});
+async function setPicture(img){
+ if(!canLearn()||!pictureWord)return;let w=pictureWord,seq=pictureSeq;$('#pictureStatus').textContent='正在保存图片…';
+ try{await imageRPC('put',w.id,img);pictureMemory.set(w.id,img);if(seq===pictureSeq&&$('#pictureDialog').open){$('#pictureCurrent').innerHTML=imageMarkup(img)||'<p class="mini muted">已删除图片</p>';$('#pictureStatus').textContent=img.kind==='none'?'已删除，不再自动显示建议图。':'已保存个人图片。';$('#pictureChoices').innerHTML=''}if(current?.id===w.id)void renderNounPhoto(w)}catch(e){if(seq===pictureSeq)$('#pictureStatus').textContent=e.message}
+}
+$('#pictureFind').onclick=async()=>{
+ if(!canLearn()||!pictureWord)return;let seq=pictureSeq,term=$('#pictureSearch').value.trim();if(!term)return;
+ $('#pictureStatus').textContent='正在搜索开放图片…';$('#pictureFind').disabled=true;
+ try{let hits=await commonsImages(term);if(seq!==pictureSeq||!$('#pictureDialog').open)return;pictureChoices=hits;$('#pictureStatus').textContent=hits.length?'请选择一张适合这个词义的图片。':'未找到许可信息完整的图片，请换关键词或上传照片。';$('#pictureChoices').innerHTML=hits.map((im,i)=>'<div class="picture-choice">'+imageMarkup(im)+'<button class="secondary" type="button" data-pick-photo="'+i+'">采用图片</button></div>').join('')}catch(e){if(seq===pictureSeq)$('#pictureStatus').textContent=e.message}finally{$('#pictureFind').disabled=false}
+};
+$('#pictureChoices').onclick=e=>{let b=e.target.closest('[data-pick-photo]');if(!b)return;let im=pictureChoices[Number(b.dataset.pickPhoto)];if(im)void setPicture(im)};
+$('#pictureUpload').onclick=()=>$('#pictureFile').click();
+$('#pictureDelete').onclick=()=>{if(pictureWord&&confirm('删除这个词的图片？'))void setPicture({kind:'none'})};
+$('#pictureFile').onchange=async e=>{
+ let f=e.target.files?.[0];e.target.value='';if(!f||!pictureWord||!canLearn())return;let seq=pictureSeq;
+ if(f.size>20*1024*1024){$('#pictureStatus').textContent='图片过大，请选择20MB以内照片。';return}
+ try{let bmp;if(window.createImageBitmap){try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{}}
+  if(!bmp){let u=URL.createObjectURL(f);try{bmp=await new Promise((ok,no)=>{let i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}finally{URL.revokeObjectURL(u)}}
+  let scale=Math.min(1,640/Math.max(bmp.width,bmp.height)),c=newCanvas(bmp.width*scale,bmp.height*scale),g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);bmp.close?.();
+  let quality=.84,data=c.toDataURL('image/jpeg',quality);while(data.length>420000&&quality>.35){quality-=.1;data=c.toDataURL('image/jpeg',quality)}if(data.length>420000)throw Error('压缩后仍过大');
+  if(seq===pictureSeq)await setPicture({kind:'upload',data})
+ }catch(e){if(seq===pictureSeq)$('#pictureStatus').textContent='无法处理图片，请选择 JPG 或 PNG。'}
+};
 
 
 render();
