@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>德语学习工具 V4.2 | Deutsch</title><script>if(location.protocol==="http:"&&location.hostname==="deutsch.sinowelljourneys.eu")location.replace("https:"+location.href.slice(5));</script>
+<title>德语学习工具 V4.3 | Deutsch</title><script>if(location.protocol==="http:"&&location.hostname==="deutsch.sinowelljourneys.eu")location.replace("https:"+location.href.slice(5));</script>
 <!-- V3.0：独立自建帐号，每用户独立词库；Supabase Edge Function 负责账号管理，数据 RPC 直接读写。 -->
 <!-- 项目长期布局规范：手机优先，固定四个底部 Tab；主要页面一屏完成；不使用横向滚动/滑动切换；长列表用分页，复杂表单用分步；极小屏和文字放大时允许必要的纵向滚动。 -->
 <style>
@@ -92,11 +92,12 @@ dialog{padding:15px;width:min(560px,calc(100% - 20px));max-height:calc(100dvh - 
 .cam-stage{position:relative;background:#101d20;border-radius:12px;overflow:hidden;min-height:120px;height:min(35dvh,310px);display:grid;place-items:center}.cam-stage video,.cam-stage canvas{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}.cam-stage video{position:absolute;inset:0}.cam-frame{position:absolute;left:8%;right:8%;top:12%;bottom:12%;border:2px solid #65e3b0;border-radius:8px;box-shadow:0 0 0 600px #0005;pointer-events:none}.cam-stage.single .cam-frame{top:36%;bottom:36%}.ocr-choice{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.ocr-choice input[type=text]{min-width:0;width:100%;padding:5px 7px}.ocr-choice small{font-size:11px}.ocr-pending{color:#aa5b14}.ocr-list{max-height:24dvh;overflow-y:auto;overflow-x:hidden}.ocr-tool-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.ocr-tool-row>*{flex:1;min-width:0}.ocr-tool-row button{padding:7px 8px;min-height:40px}.ocr-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:7px 0}.ocr-toolbar select{width:100%;min-width:0}.ocr-quality{font-size:12px;margin:4px 0}.ocr-caption{margin:5px 0}
 .source-setting{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.35}.source-setting input{width:20px;height:20px;margin-top:3px;flex-shrink:0}.source-setting small{display:block;color:var(--muted);font-size:12px}.source-han-status{margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px}.source-han-status h3,.source-han-status p{margin:4px 0}.source-tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.source-item{border-top:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere}.source-item p{margin:4px 0;font-size:12px}.source-item .source-adopt{min-height:32px;padding:3px 8px;font-size:12px}.multi-source-links{margin:6px 0;min-width:0}.multi-source-links h4{margin:8px 0 4px}.source-links{flex-wrap:wrap;overflow-wrap:anywhere}.source-links a{max-width:100%}
 .study-audio{display:flex;justify-content:center;margin:3px 0}.study-audio button,.tiny-speak{font-size:12px;padding:3px 8px;min-height:32px}.tiny-speak{display:inline-flex;vertical-align:middle;margin-left:4px}.study-picture{margin:5px auto;max-width:100%;text-align:center}.noun-picture{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:100%;overflow-wrap:anywhere}.noun-picture img{max-width:100%;width:auto;height:auto;max-height:160px;object-fit:contain;border-radius:8px}.study-picture .noun-picture img{max-height:min(105px,14dvh)}.study-picture .noun-picture span{font-size:10px;max-height:30px;overflow:auto}.study-picture .picture-empty{min-height:28px;padding:2px 8px;font-size:12px}.picture-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:32dvh;overflow-y:auto}.picture-choice{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:8px;padding:5px;min-width:0}.picture-choice img{max-height:95px}.picture-choice .noun-picture span{font-size:10px}.picture-choice button{min-height:34px;padding:4px;font-size:12px}.library-actions{gap:4px;flex-shrink:0}.library-actions button{min-width:30px;padding:4px 6px}@media(max-height:700px){.study-picture .noun-picture img{max-height:58px}.study-picture .noun-picture span{max-height:22px}.study-audio{margin:1px 0}.study-picture{margin:2px auto}}
+.remember-login{display:flex;align-items:center;text-align:left;gap:8px;font-size:13px;margin:6px 0 10px}.remember-login input{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent)}
 </style>
 <style>#importDialog{max-height:90dvh;overflow:auto}#importDialog [hidden]{display:none!important}#importReview{margin-top:10px}</style></head>
 <body>
 <header><div class="wrap"><div class="bar"><div class="brand">Deutsch<span>德语学习工具</span></div><button class="secondary" id="settings" hidden>账号 / 设置</button></div><nav class="nav" id="nav" hidden aria-label="页面导航"></nav></div></header>
-<main class="wrap"><div id="status" class="notice" hidden></div><section id="loginGate" class="panel login-gate"><div class="login-mark">D</div><h1>Deutsch lernen</h1><p class="muted">登录后开始学习</p><form id="gateForm"><label class="field">用户名<input name="username" autocomplete="username" required maxlength="50"></label><label class="field">密码<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" id="gateSubmit" type="submit">登录</button><p class="mini" id="gateMessage" role="status">正在检查登录状态…</p></form></section><div id="app" hidden></div></main>
+<main class="wrap"><div id="status" class="notice" hidden></div><section id="loginGate" class="panel login-gate"><div class="login-mark">D</div><h1>Deutsch lernen</h1><p class="muted">登录后开始学习</p><form id="gateForm"><label class="field">用户名<input name="username" autocomplete="username" required maxlength="50"></label><label class="field">密码<input name="password" type="password" autocomplete="current-password" required></label><label class="remember-login"><input id="rememberLogin" type="checkbox" autocomplete="off"> 记住用户名和登录（本机免重复输入）</label><button class="primary" id="gateSubmit" type="submit">登录</button><button type="button" class="secondary" id="resumeRetry" hidden>重试恢复登录</button><p class="mini" id="gateMessage" role="status">正在检查登录状态…</p></form></section><div id="app" hidden></div></main>
 <dialog id="editor"><form id="wordform" novalidate><div class="row"><h2 class="grow" id="editTitle">添加单词</h2><button class="close" type="button" data-close="editor" aria-label="关闭">×</button></div>
 <div id="editorSteps" class="editor-step-nav"></div>
 <div class="form-grid editor-step active" data-step="0">
@@ -178,11 +179,19 @@ for(let k of Object.keys(colorDefaults))$('#c'+k).addEventListener('input',e=>{c
 function persist(){} // 禁止访客模式及本地学习数据写入
 async function responseJson(res){let txt=await res.text(),body;try{body=JSON.parse(txt)}catch{body=txt}if(!res.ok)throw Error(body?.msg||body?.message||body?.error_description||('请求失败 '+res.status));return body}
 // 自建认证：Edge Function 管理账号；学习数据使用独立 RPC。
-function storeSession(){try{if(conn)sessionStorage.setItem('deutsch.session.v3',JSON.stringify({token:conn.token}));else sessionStorage.removeItem('deutsch.session.v3')}catch{}}
+const SESSION_KEY='deutsch.session.v3',REMEMBER_KEY='deutsch.remember.v43',PHOTO_KEY='deutsch.camera.v43';
+let rememberLogin=false,renewAt=0,resumeRunning=false;
+function readSavedSession(){try{let raw=sessionStorage.getItem(SESSION_KEY);if(raw){let x=JSON.parse(raw);if(x.token){rememberLogin=!!x.remember||get(REMEMBER_KEY,{}).token===x.token;return x}}}catch{}let x=get(REMEMBER_KEY,{});rememberLogin=!!x.token;return x}
+function storeSession(){try{if(conn)sessionStorage.setItem(SESSION_KEY,JSON.stringify({token:conn.token,remember:rememberLogin}));else sessionStorage.removeItem(SESSION_KEY)}catch{}try{if(conn&&rememberLogin)put(REMEMBER_KEY,{token:conn.token,username:conn.username});else localStorage.removeItem(REMEMBER_KEY)}catch{}}
+async function renewRemembered(){if(!rememberLogin||!conn?.token||conn.must_change||Date.now()-renewAt<DAY)return;let token=conn.token;try{let res=await fetch(SUPABASE_URL+'/rest/v1/rpc/deutsch_remember_session',{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({p_token:token})});let r=await responseJson(res);if(r?.ok&&conn?.token===token)renewAt=Date.now();else if(r?.code==='SESSION_EXPIRED'&&conn?.token===token)clearSession()}catch{}}
+function cameraMarker(action){try{if(action==='set'){let value=JSON.stringify({username:conn.username,at:Date.now()});sessionStorage.setItem(PHOTO_KEY,value);if(rememberLogin)localStorage.setItem(PHOTO_KEY,value);return}if(action==='get'){let value=JSON.parse(sessionStorage.getItem(PHOTO_KEY)||localStorage.getItem(PHOTO_KEY)||'null');return value?.username===conn?.username&&Date.now()-value.at<30*60000}sessionStorage.removeItem(PHOTO_KEY);localStorage.removeItem(PHOTO_KEY)}catch{}return false}
+function restoreCamera(){if(!canLearn()||!cameraMarker('get'))return;cameraMarker('clear');openImport();$('#importStatus').textContent='已恢复登录和拍照窗口。如果照片未返回，请从相册选择或重新拍照。'}
+function launchNative(input){if(!canLearn()||ocrBusy)return;storeSession();cameraMarker('set');stopCamera();$(input).click()}
+
 function clearSession(){
- conn=null;sessionReady=false;checkingSession=false;storeSession();words=[];progress={};adminUsers=[];accountTarget=null;current=null;previous=null;editing=null;sessions=0;search='';page='home';
+ conn=null;sessionReady=false;checkingSession=false;rememberLogin=false;renewAt=0;cameraMarker('clear');storeSession();words=[];progress={};adminUsers=[];accountTarget=null;current=null;previous=null;editing=null;sessions=0;search='';page='home';
  cancelOCR();importRun++;importLooking=false;$('#parseImport').disabled=false;$('#importSave').disabled=false;clearTimeout(manualTimer);manualSeq++;manualDict=null;manualData=null;importRows=[];wikiMemory.clear();sourceMemory.clear();hanAbort?.abort();pictureMemory.clear();picturePending.clear();pictureSeq++;pictureWord=null;speechLast='';window.speechSynthesis?.cancel?.();$('#importText').value='';
- document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#gateForm').password.value='';$('#gateMessage').textContent='请输入用户名和密码';render();
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#gateForm').password.value='';$('#resumeRetry').hidden=true;$('#gateMessage').textContent='请输入用户名和密码';render();
 }
 function checkResult(body,token){if(!body?.ok){if(body?.code==='SESSION_EXPIRED'&&conn&&conn.token===token){clearSession()}throw Error(body?.message||'请求失败')}return body}
 async function authOp(action,payload={}){
@@ -203,16 +212,16 @@ function openPassword(){
 async function login(f=$('#gateForm')){
   let username=f.username.value.trim(),password=f.password.value;
   if(!username||!password)throw Error('请输入用户名与密码');
-  let r=await authOp('login',{username,password});conn={token:r.token,username:r.username,role:r.role,must_change:r.must_change};storeSession();put('deutsch.connection',{username});f.password.value='';if($('#config').open)$('#config').close();
-  if(conn.must_change){sessionReady=true;words=[];progress={};go('locked');openPassword()}else{try{await loadPersonal();toast('已登录个人词库')}catch(e){try{await authOp('logout')}catch{}clearSession();throw e}}
+  let r=await authOp('login',{username,password});conn={token:r.token,username:r.username,role:r.role,must_change:r.must_change};rememberLogin=!!$('#rememberLogin').checked;renewAt=0;storeSession();put('deutsch.connection',{username});f.password.value='';if($('#config').open)$('#config').close();$('#resumeRetry').hidden=true;
+  if(conn.must_change){sessionReady=true;words=[];progress={};go('locked');openPassword()}else{try{await loadPersonal();void renewRemembered();toast('已登录个人词库')}catch(e){if(conn?.token){sessionReady=false;$('#resumeRetry').hidden=false;render()}throw e}}
 }
 async function resume(){
-  try{
-    let raw=sessionStorage.getItem('deutsch.session.v3');if(!raw)return;
-    let {token}=JSON.parse(raw);if(!token)return;
-    conn={token};let r=await authOp('session');conn={token,username:r.username,role:r.role,must_change:r.must_change};
-    if(conn.must_change){sessionReady=true;words=[];progress={};go('locked');openPassword()}else await loadPersonal();
-  }catch{clearSession()}finally{checkingSession=false;if(!sessionReady)$('#gateMessage').textContent='请输入用户名和密码';render()}
+ if(resumeRunning||sessionReady)return;resumeRunning=true;checkingSession=true;$('#resumeRetry').hidden=true;$('#gateMessage').textContent='正在恢复登录…';render();
+ try{
+   let saved=readSavedSession(),token=saved.token;if(!token)return;
+   conn={token};let r=await authOp('session');conn={token,username:r.username,role:r.role,must_change:r.must_change};storeSession();$('#rememberLogin').checked=rememberLogin;
+   if(conn.must_change){sessionReady=true;words=[];progress={};go('locked');openPassword()}else{await loadPersonal();restoreCamera();void renewRemembered()}
+ }catch(e){if(conn?.token){$('#resumeRetry').hidden=false;$('#gateMessage').textContent='暂时无法连接，登录资料已保留。请点击重试。'}else $('#gateMessage').textContent='登录已失效，请重新登录'}finally{resumeRunning=false;checkingSession=false;if(!sessionReady&&$('#resumeRetry').hidden)$('#gateMessage').textContent='请输入用户名和密码';render()}
 }
 async function saveWord(w){if(!canLearn())throw Error('请先登录');let token=conn.token,{id,word,kind,...data}=w;await dataOp('save_word',{id,word,kind,data});if(conn?.token!==token||!canLearn())throw Error('登录已结束');let i=words.findIndex(x=>x.id===w.id);if(i<0)words.push(w);else words[i]=w}
 async function saveProgress(id,s){if(!canLearn())throw Error('请先登录');let token=conn.token;await dataOp('save_progress',{id,data:s});if(conn?.token!==token||!canLearn())throw Error('登录已结束');progress[id]=s}
@@ -223,7 +232,7 @@ function validPassword(p){return Array.from(p).length>=8&&new TextEncoder().enco
 $('#wordform').addEventListener('input',editFields);$('#wordform').addEventListener('submit',async e=>{e.preventDefault();if(busy||!needLogin())return;busy=true;let f=e.target,w={...(words.find(x=>x.id===editing)||{}),...Object.fromEntries(new FormData(f))};if(manualDict)w.dict_entry=manualDict;else delete w.dict_entry;w.word=w.word.trim();w.meaning=w.meaning.trim();if(!w.word||!w.meaning||w.word.length>200){busy=false;setEditStep(0);toast('请输入单词和释义（单词不超过 200 字符）');return}w.verified=f.verified.checked;w.verified_at=w.verified?new Date().toISOString():null;w.id=editing||crypto.randomUUID();if(w.kind!=='noun'){w.article='';w.plural=''}if(w.kind!=='verb'){for(let k of ['aux','participle','preterite','verbNote','conjugation'])w[k]=''}try{await saveWord(w);$('#editor').close();current=null;render();toast('已保存单词')}catch(err){toast(err.message)}finally{busy=false}});
 $('#deleteWord').addEventListener('click',async()=>{if(!canLearn()||!editing||busy||!confirm('删除该单词及学习记录？'))return;busy=true;try{if(conn)await dataOp('delete_word',{id:editing});words=words.filter(w=>w.id!==editing);delete progress[editing];if(!conn)persist();$('#editor').close();current=null;render();toast('已删除')}catch(e){toast(e.message)}finally{busy=false}});
 $('#settings').onclick=()=>{if(!sessionReady)return;let f=$('#connform');f.username.value=get('deutsch.connection',{}).username||'';f.password.value='';$('#connState').textContent=conn?'当前用户：'+conn.username:'尚未登录';f.classList.toggle('hidden',!!conn);$('#signedIn').classList.toggle('hidden',!conn);$('#manageUsers').classList.toggle('hidden',!conn||conn.role!=='admin'||conn.must_change);updateSourceCount();renderSpeechSettings();$('#config').showModal()};
-$('#gateForm').username.value=get('deutsch.connection',{}).username||'';
+$('#gateForm').username.value=get(REMEMBER_KEY,{}).username||get('deutsch.connection',{}).username||'';$('#rememberLogin').checked=!!get(REMEMBER_KEY,{}).token;$('#resumeRetry').onclick=()=>void resume();
 $('#gateForm').onsubmit=async e=>{e.preventDefault();if(busy||checkingSession||sessionReady)return;busy=true;$('#gateSubmit').disabled=true;$('#gateMessage').textContent='正在登录…';try{await login(e.target)}catch(err){$('#gateMessage').textContent=err.message;toast(err.message)}finally{busy=false;render()}};
 $('#connform').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;try{await login(e.target)}catch(e){toast(e.message)}finally{busy=false}};
 $('#passwordForm').onsubmit=async e=>{e.preventDefault();if(busy||!conn)return;let f=e.target,p=f.password.value;if(p!==f.confirm.value||!validPassword(p)){toast('两次新密码应相同，且至少8字符，不超过72字节');return}busy=true;try{await authOp('change_password',{old_password:f.old.value,password:p});f.reset();$('#passwordDialog').close();clearSession();toast('密码已修改，请重新登录');$('#gateForm').username.focus()}catch(e){toast(e.message)}finally{busy=false}};
@@ -264,12 +273,12 @@ $('#photoMode').onclick=()=>{if(importLooking||busy)return;$('#photoArea').hidde
 $('#batchMode').onclick=()=>{if(importLooking||busy)return;cancelOCR();$('#photoArea').hidden=true;$('#importTextArea').hidden=false;$('#parseImport').hidden=false;$('#importReview').hidden=true;$('#importText').focus()};
 $('#manualMode').onclick=()=>{$('#importDialog').close();openEditor()};
 $('#ocrMode').onchange=()=>$('#camStage').classList.toggle('single',$('#ocrMode').value==='single');
-$('#nativePhoto').onclick=()=>{if(canLearn()&&!ocrBusy){stopCamera();$('#cameraFile').click()}};
-$('#pickPhoto').onclick=()=>{if(canLearn()&&!ocrBusy){stopCamera();$('#albumFile').click()}};
+$('#nativePhoto').onclick=()=>launchNative('#cameraFile');
+$('#pickPhoto').onclick=()=>launchNative('#albumFile');
 $('#stopCam').onclick=stopCamera;
 async function startCamera(){
  if(!needLogin()||ocrBusy)return;cancelOCR();let request=++camEpoch;
- if(!navigator.mediaDevices?.getUserMedia){$('#importStatus').textContent='实时取景需要 HTTPS 和摄像头权限，请使用系统相机。';$('#cameraFile').click();return}
+ if(!navigator.mediaDevices?.getUserMedia){$('#importStatus').textContent='实时取景需要 HTTPS 和摄像头权限，请使用系统相机。';launchNative('#cameraFile');return}
  $('#importStatus').textContent='正在连接摄像头…';
  try{
  let stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}}});
@@ -294,7 +303,7 @@ $('#captureCam').onclick=()=>{
  let c=newCanvas(r.w,r.h);c.getContext('2d').drawImage(v,r.x,r.y,r.w,r.h,0,0,c.width,c.height);stopCamera();setPhoto(c);void recognizePhoto()
 };
 async function readPhoto(e){
- let file=e.target.files?.[0];e.target.value='';if(!file||!needLogin()||ocrBusy)return;cancelOCR();const epoch=ocrEpoch;
+ cameraMarker('clear');let file=e.target.files?.[0];e.target.value='';if(!file||!needLogin()||ocrBusy)return;cancelOCR();const epoch=ocrEpoch;
  if(file.size>35*1024*1024){$('#importStatus').textContent='图片过大，请选一张较小的照片。';return}
  try{
  let bmp;if(window.createImageBitmap){try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch{}}
@@ -303,7 +312,7 @@ async function readPhoto(e){
  let w=bmp.width,h=bmp.height,s=Math.min(1,3000/Math.max(w,h)),c=newCanvas(w*s,h*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close?.();setPhoto(c);void recognizePhoto()
  }catch{if(photoActive(epoch))$('#importStatus').textContent='无法读取照片，请使用 JPG、PNG 或系统相机。'}
 }
-$('#cameraFile').onchange=readPhoto;$('#albumFile').onchange=readPhoto;
+$('#cameraFile').onchange=readPhoto;$('#albumFile').onchange=readPhoto;for(let id of ['cameraFile','albumFile'])$('#'+id).addEventListener('cancel',()=>cameraMarker('clear'));
 function grayStats(canvas){
  let c=newCanvas(Math.min(360,canvas.width),Math.min(360,canvas.height)),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(canvas,0,0,c.width,c.height);let d=g.getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height,arr=new Float32Array(w*h),sum=0;
  for(let i=0;i<arr.length;i++){arr[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];sum+=arr[i]}
@@ -628,7 +637,7 @@ $('#importSave').onclick=async()=>{if(!needLogin()||busy||ocrBusy||importLooking
  busy=true;let session=conn?.token,count=0;
  try{for(let r of rows){if(conn?.token!==session)throw Error('账号已切换');let {keep,options,needsChoice,status,lookupWord,manualMeaning,suggestions,...w}=r;w.word=w.word.trim();w.meaning=w.meaning.trim();if(w.kind!=='noun'){w.article='';w.plural=''}if(w.kind!=='verb')for(let k of ['aux','participle','preterite','conjugation'])w[k]='';await saveWord(w);r.keep=false;count++}$('#importDialog').close();current=null;render();toast('已保存 '+count+' 个单词')}catch(e){$('#importStatus').textContent='已保存 '+count+' 个；'+e.message;showImport()}finally{busy=false}
 };
-$('#importDialog').addEventListener('close',()=>{importRun++;importLooking=false;$('#parseImport').disabled=false;$('#importSave').disabled=false;cancelOCR()});
+$('#importDialog').addEventListener('close',()=>{cameraMarker('clear');importRun++;importLooking=false;$('#parseImport').disabled=false;$('#importSave').disabled=false;cancelOCR()});
 
 
 // V4.2 source selection and open-source reference data. PONS and Netzverb are link-only.
@@ -927,7 +936,7 @@ $('#pictureFile').onchange=async e=>{
 render();
 resume();
 let sessionProbeBusy=false;
-async function probeLogin(){if(!sessionReady||!conn?.token||sessionProbeBusy||document.hidden)return;let token=conn.token;sessionProbeBusy=true;try{let r=await authOp('session');if(conn?.token===token&&r.must_change&&!conn.must_change){conn.must_change=true;cancelOCR();document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('locked')}}catch{}finally{sessionProbeBusy=false}}
-setInterval(probeLogin,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void probeLogin()});
+async function probeLogin(){if(!sessionReady||!conn?.token||sessionProbeBusy||document.hidden)return;let token=conn.token;sessionProbeBusy=true;try{let r=await authOp('session');if(conn?.token===token)void renewRemembered();if(conn?.token===token&&r.must_change&&!conn.must_change){conn.must_change=true;cancelOCR();document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('locked')}}catch{}finally{sessionProbeBusy=false}}
+setInterval(probeLogin,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!sessionReady&&!busy&&$('#resumeRetry').hidden===false)void resume();else void probeLogin()}});
 </script>
 </body></html>
